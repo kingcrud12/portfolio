@@ -79,6 +79,37 @@ export default async function PageRealisation({ params }: Props) {
                 ))}
               </ul>
             ) : null}
+
+            {/* Le lecteur doit pouvoir aller voir la réalisation, pas seulement en lire le récit. */}
+            {realisation.liens?.length ? (
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {realisation.liens.map((lien) => (
+                  <li key={lien.url}>
+                    <a
+                      href={lien.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-(--color-border) px-3.5 py-1.5 text-[13px] text-(--color-muted) transition-colors hover:border-(--color-accent) hover:text-(--color-accent)"
+                    >
+                      {lien.libelle}
+                      <svg
+                        width="11"
+                        height="11"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden
+                      >
+                        <path d="M7 17 17 7M9 7h8v8" />
+                      </svg>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </header>
 
           {realisation.imageUrl && (

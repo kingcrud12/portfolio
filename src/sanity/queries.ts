@@ -36,7 +36,7 @@ export const realisationsQuery = groq`*[_type == "realisation"] | order(orderRan
 }`
 
 export const realisationQuery = groq`*[_type == "realisation" && slug.current == $slug][0]{
-  titre, "slug": slug.current, descriptifCourt, periode, technologies,
+  titre, "slug": slug.current, descriptifCourt, periode, technologies, liens,
   image, "imageUrl": image.asset->url,
   presentation, objectifs, etapes, acteurs, resultats, lendemains, regardCritique,
   "competences": competences[]->${lienCompetence}

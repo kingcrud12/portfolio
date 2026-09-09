@@ -75,6 +75,7 @@ export type Realisation = {
   imageUrl?: string | null
   periode?: string
   technologies?: string[]
+  liens?: { libelle: string; url: string }[]
   ordre?: number
   presentation?: PortableTextBlock[]
   objectifs?: PortableTextBlock[]

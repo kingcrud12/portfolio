@@ -1,4 +1,4 @@
-import { defineField, defineType } from 'sanity'
+import { defineArrayMember, defineField, defineType } from 'sanity'
 import { orderRankField, orderRankOrdering } from '@sanity/orderable-document-list'
 
 /**
@@ -56,6 +56,35 @@ export const realisation = defineType({
       description: 'Ex. : 2024 — 2025',
       type: 'string',
       group: 'base',
+    }),
+    defineField({
+      name: 'liens',
+      title: 'Liens (site, magasins d’applications, dépôt)',
+      description:
+        'Le lecteur doit pouvoir aller voir la réalisation, pas seulement en lire le récit.',
+      type: 'array',
+      group: 'base',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'lien',
+          fields: [
+            defineField({
+              name: 'libelle',
+              title: 'Libellé',
+              type: 'string',
+              validation: (r) => r.required(),
+            }),
+            defineField({
+              name: 'url',
+              title: 'URL',
+              type: 'url',
+              validation: (r) => r.required(),
+            }),
+          ],
+          preview: { select: { title: 'libelle', subtitle: 'url' } },
+        }),
+      ],
     }),
     defineField({
       name: 'technologies',
