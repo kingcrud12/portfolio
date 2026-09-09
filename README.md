@@ -1,36 +1,95 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio — Expert en ingénierie du logiciel
 
-## Getting Started
+Portfolio construit avec **Next.js 15** (App Router) et **Sanity v3** comme CMS.
+L'architecture suit point par point la grille d'évaluation du diplôme.
 
-First, run the development server:
+## Démarrer
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Le site tourne sur http://localhost:3000 et le CMS sur http://localhost:3000/studio.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+> Tant qu'aucun projet Sanity n'est configuré, le site s'affiche avec un contenu
+> de secours (`src/data/fallback.ts`) : rien ne casse, mais tous les textes sont
+> des gabarits marqués `[À COMPLÉTER]`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Connecter Sanity
 
-## Learn More
+1. Créez un projet sur [sanity.io/manage](https://sanity.io/manage) (offre gratuite).
+2. Copiez `.env.local.example` en `.env.local` et renseignez votre `projectId` :
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+cp .env.local.example .env.local
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+NEXT_PUBLIC_SANITY_PROJECT_ID=votre_project_id
+NEXT_PUBLIC_SANITY_DATASET=production
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. Dans les réglages du projet Sanity, ajoutez `http://localhost:3000` puis l'URL
+   de production aux **CORS origins** (avec « Allow credentials »).
+4. Relancez `pnpm dev`, ouvrez `/studio` et connectez-vous.
 
-## Deploy on Vercel
+Dès qu'un document existe dans Sanity, il remplace automatiquement le contenu de secours.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Ce qu'il faut saisir dans le Studio
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Rubrique | Quantité attendue | Points |
+| --- | --- | --- |
+| Profil (identité) | 1 document | — |
+| Article de présentation | 1 document, 4 notions | 15 |
+| Compétences | 10 minimum (4-6 techniques, 4-7 humaines) | 30 + 10 |
+| Réalisations | 5, avec les 7 notions | 20 + 5 |
+| Parcours | expériences, formations, certifications | 5 |
+
+Chaque champ du Studio porte le libellé exact de la notion attendue par la grille.
+
+### Points de vigilance
+
+- **Navigation circulaire** : rattachez les compétences à chaque réalisation
+  (champ « Compétences rattachées »). La relation inverse est calculée
+  automatiquement, il n'y a rien à saisir deux fois.
+- **Niveaux de compétence** : différenciez les valeurs. Un schéma où tout est à 90
+  ne compare rien et la grille demande explicitement une comparaison.
+- **Anecdotes** : chacune doit énoncer un résultat, votre valeur ajoutée, et
+  pointer vers la réalisation concernée.
+- **Orthographe** : 1 % de pénalité toutes les 5 fautes. Relisez dans le Studio
+  avant publication.
+
+## Structure
+
+```
+src/
+├── app/
+│   ├── page.tsx                    Accueil
+│   ├── presentation/               Article de présentation (15 pts)
+│   ├── competences/                Schéma comparatif + liste (10 pts)
+│   │   └── [slug]/                 Article par compétence (30 pts)
+│   ├── realisations/               Liste des réalisations (5 pts)
+│   │   └── [slug]/                 Article par réalisation (20 pts)
+│   ├── parcours/                   Frise antichronologique (5 pts)
+│   ├── contact/                    Coordonnées (2 pts)
+│   └── studio/                     Sanity Studio embarqué
+├── components/
+│   ├── Header.tsx                  Identité + menu persistant (3 pts)
+│   ├── Footer.tsx                  Coordonnées sur chaque page
+│   ├── SchemaCompetences.tsx       Radars + classement comparatif
+│   ├── Frise.tsx                   Parcours, 2 niveaux de lecture
+│   └── RichText.tsx                Rendu du contenu Sanity
+├── sanity/
+│   ├── schemas/                    Modèles de contenu
+│   ├── queries.ts                  Requêtes GROQ
+│   └── client.ts
+├── lib/content.ts                  Accès aux données (Sanity ou secours)
+└── data/fallback.ts                Gabarits à remplacer
+```
+
+## Déployer
+
+Poussez le dépôt sur GitHub puis importez-le sur [Vercel](https://vercel.com).
+Ajoutez les mêmes variables d'environnement dans les réglages du projet, et
+n'oubliez pas d'ajouter l'URL de production aux CORS origins de Sanity.
