@@ -122,7 +122,7 @@ export default async function PageRealisation({ params }: Props) {
                       <span
                         className="shrink-0 font-mono text-[10px] tracking-wider uppercase"
                         style={{
-                          color: c.domaine === 'technique' ? '#38bdf8' : '#c084fc',
+                          color: c.domaine === 'technique' ? 'var(--color-tech)' : 'var(--color-human)',
                         }}
                       >
                         {c.domaine === 'technique' ? 'Tech' : 'Humaine'}

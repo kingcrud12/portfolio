@@ -84,9 +84,8 @@ function Radar({
         {/* Surface du profil */}
         <polygon
           points={polygone}
-          fill={couleur}
+          style={{ fill: couleur, stroke: couleur }}
           fillOpacity="0.16"
-          stroke={couleur}
           strokeWidth="2"
           strokeLinejoin="round"
         />
@@ -98,7 +97,7 @@ function Radar({
             cx={p.x}
             cy={p.y}
             r="3.5"
-            fill={couleur}
+            style={{ fill: couleur }}
           />
         ))}
 
@@ -144,8 +143,8 @@ export default function SchemaCompetences({
   return (
     <div className="space-y-8">
       <div className="grid gap-5 lg:grid-cols-2">
-        <Radar competences={techniques} couleur="#38bdf8" titre="Compétences techniques" />
-        <Radar competences={humaines} couleur="#c084fc" titre="Compétences humaines" />
+        <Radar competences={techniques} couleur="var(--color-tech)" titre="Compétences techniques" />
+        <Radar competences={humaines} couleur="var(--color-human)" titre="Compétences humaines" />
       </div>
 
       {/* Classement global : la comparaison directe entre toutes les compétences */}
@@ -171,7 +170,7 @@ export default function SchemaCompetences({
                   style={{
                     width: `${c.niveau * 0.55}%`,
                     backgroundColor:
-                      c.domaine === 'technique' ? '#38bdf8' : '#c084fc',
+                      c.domaine === 'technique' ? 'var(--color-tech)' : 'var(--color-human)',
                   }}
                 />
                 <span className="font-mono text-[11px] text-(--color-muted)">
@@ -184,10 +183,10 @@ export default function SchemaCompetences({
 
         <div className="mt-6 flex gap-5 border-t border-(--color-border) pt-4">
           <span className="flex items-center gap-2 font-mono text-[11px] text-(--color-muted)">
-            <span className="h-2 w-6 rounded-full bg-[#38bdf8]" /> Technique
+            <span className="h-2 w-6 rounded-full bg-(--color-tech)" /> Technique
           </span>
           <span className="flex items-center gap-2 font-mono text-[11px] text-(--color-muted)">
-            <span className="h-2 w-6 rounded-full bg-[#c084fc]" /> Humaine
+            <span className="h-2 w-6 rounded-full bg-(--color-human)" /> Humaine
           </span>
         </div>
       </div>

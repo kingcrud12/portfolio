@@ -85,8 +85,8 @@ export default async function PageCompetences() {
       </div>
 
       <div className="mt-16 space-y-12">
-        <Groupe titre="Compétences techniques" couleur="#38bdf8" competences={techniques} />
-        <Groupe titre="Compétences humaines" couleur="#c084fc" competences={humaines} />
+        <Groupe titre="Compétences techniques" couleur="var(--color-tech)" competences={techniques} />
+        <Groupe titre="Compétences humaines" couleur="var(--color-human)" competences={humaines} />
       </div>
     </div>
   )

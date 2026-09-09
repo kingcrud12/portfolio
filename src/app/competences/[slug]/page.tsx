@@ -31,7 +31,7 @@ export default async function PageCompetence({ params }: Props) {
   if (!competence) notFound()
 
   const estTechnique = competence.domaine === 'technique'
-  const couleur = estTechnique ? '#38bdf8' : '#c084fc'
+  const couleur = estTechnique ? 'var(--color-tech)' : 'var(--color-human)'
   const voisines = toutes.filter((c) => c.slug !== slug).slice(0, 6)
 
   const autocritique = [
@@ -108,7 +108,7 @@ export default async function PageCompetence({ params }: Props) {
                           <dt className="font-mono text-[11px] tracking-widest text-(--color-accent) uppercase">
                             Résultat
                           </dt>
-                          <dd className="mt-1.5 text-sm leading-relaxed text-[#c8d1e0]">
+                          <dd className="mt-1.5 text-sm leading-relaxed text-(--color-prose)">
                             {a.resultat}
                           </dd>
                         </div>
@@ -116,7 +116,7 @@ export default async function PageCompetence({ params }: Props) {
                           <dt className="font-mono text-[11px] tracking-widest text-(--color-accent) uppercase">
                             Ma valeur ajoutée
                           </dt>
-                          <dd className="mt-1.5 text-sm leading-relaxed text-[#c8d1e0]">
+                          <dd className="mt-1.5 text-sm leading-relaxed text-(--color-prose)">
                             {a.valeurAjoutee}
                           </dd>
                         </div>
@@ -150,7 +150,7 @@ export default async function PageCompetence({ params }: Props) {
                       <h3 className="font-mono text-sm font-semibold text-(--color-text)">
                         {bloc.titre}
                       </h3>
-                      <p className="mt-1.5 leading-relaxed text-[#c8d1e0]">{bloc.texte}</p>
+                      <p className="mt-1.5 leading-relaxed text-(--color-prose)">{bloc.texte}</p>
                     </div>
                   ))}
                 </div>
@@ -168,7 +168,7 @@ export default async function PageCompetence({ params }: Props) {
                   <h3 className="font-mono text-sm font-semibold">
                     Le niveau visé à moyen terme
                   </h3>
-                  <p className="mt-1.5 leading-relaxed text-[#c8d1e0]">
+                  <p className="mt-1.5 leading-relaxed text-(--color-prose)">
                     {competence.objectif}
                   </p>
                 </div>

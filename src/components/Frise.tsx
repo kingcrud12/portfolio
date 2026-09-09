@@ -33,8 +33,8 @@ const LIBELLE_TYPE: Record<Experience['type'], string> = {
 
 const COULEUR_TYPE: Record<Experience['type'], string> = {
   entreprise: '#4ade80',
-  formation: '#38bdf8',
-  certification: '#c084fc',
+  formation: 'var(--color-tech)',
+  certification: 'var(--color-human)',
 }
 
 /**
@@ -61,7 +61,7 @@ export default function Frise({ experiences }: { experiences: Experience[] }) {
             {/* Point sur l'axe */}
             <span
               className="absolute top-6 -left-[1.6rem] h-2.5 w-2.5 rounded-full border-2 sm:-left-[2.1rem]"
-              style={{ borderColor: couleur, backgroundColor: '#0a0c10' }}
+              style={{ borderColor: couleur, backgroundColor: 'var(--color-bg)' }}
               aria-hidden
             />
 
@@ -159,7 +159,7 @@ export default function Frise({ experiences }: { experiences: Experience[] }) {
                         Responsabilité
                       </span>
                       <br />
-                      <span className="text-[#c8d1e0]">{exp.responsabilite}</span>
+                      <span className="text-(--color-prose)">{exp.responsabilite}</span>
                     </p>
                   )}
 

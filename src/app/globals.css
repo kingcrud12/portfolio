@@ -11,9 +11,68 @@
   --color-accent-dim: #22c55e;
   --color-tech: #38bdf8;
   --color-human: #c084fc;
+  /* Tirés du code : corps de texte des articles, fond de l'en-tête, grille de fond. */
+  --color-prose: #c8d1e0;
+  --color-header: rgba(10, 12, 16, 0.85);
+  --color-grid: rgba(35, 42, 54, 0.5);
 
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+
+/*
+ * Thème clair. Le thème sombre reste la définition par défaut (@theme ci-dessus) ;
+ * on ne redéfinit ici que les tokens, jamais les règles qui les utilisent.
+ *
+ * Deux sélecteurs, dans cet ordre :
+ *  1. le choix explicite de l'utilisateur, posé sur <html data-theme>,
+ *  2. la préférence système, quand aucun choix n'a été fait.
+ * La garde :not([data-theme]) évite qu'un système en clair écrase un choix
+ * manuel pour le sombre.
+ */
+:root[data-theme='light'] {
+  --color-bg: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-surface-2: #eceff4;
+  --color-border: #d5dbe4;
+  --color-text: #10151d;
+  --color-muted: #556072;
+  --color-accent: #15803d;
+  --color-accent-dim: #166534;
+  --color-tech: #0369a1;
+  --color-human: #7e22ce;
+  --color-prose: #333d4d;
+  --color-header: rgba(246, 247, 249, 0.85);
+  --color-grid: rgba(120, 132, 150, 0.22);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --color-bg: #f6f7f9;
+    --color-surface: #ffffff;
+    --color-surface-2: #eceff4;
+    --color-border: #d5dbe4;
+    --color-text: #10151d;
+    --color-muted: #556072;
+    --color-accent: #15803d;
+    --color-accent-dim: #166534;
+    --color-tech: #0369a1;
+    --color-human: #7e22ce;
+    --color-prose: #333d4d;
+    --color-header: rgba(246, 247, 249, 0.85);
+    --color-grid: rgba(120, 132, 150, 0.22);
+    color-scheme: light;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+html {
+  color-scheme: dark;
 }
 
 html {
@@ -24,6 +83,9 @@ html {
 
 body {
   background-color: var(--color-bg);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
   color: var(--color-text);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -32,8 +94,8 @@ body {
 /* Fond technique discret : grille légère derrière le contenu. */
 .grid-bg {
   background-image:
-    linear-gradient(to right, rgba(35, 42, 54, 0.5) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(35, 42, 54, 0.5) 1px, transparent 1px);
+    linear-gradient(to right, var(--color-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-grid) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
@@ -44,7 +106,7 @@ body {
 }
 .prose-portfolio p {
   margin-bottom: 1.25rem;
-  color: #c8d1e0;
+  color: var(--color-prose);
 }
 .prose-portfolio h3 {
   font-family: var(--font-mono);
@@ -68,7 +130,7 @@ body {
 .prose-portfolio ol {
   margin-bottom: 1.25rem;
   padding-left: 1.5rem;
-  color: #c8d1e0;
+  color: var(--color-prose);
 }
 .prose-portfolio ul {
   list-style-type: disc;

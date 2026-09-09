@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
+import ThemeToggle from '@/components/ThemeToggle'
 import type { Competence, Profil, Realisation } from '@/sanity/types'
 
 type Props = {
@@ -44,7 +45,7 @@ export default function Header({ profil, competences, realisations }: Props) {
   const initiales = `${profil.prenom?.[0] ?? ''}${profil.nom?.[0] ?? ''}`
 
   return (
-    <header className="fixed top-0 right-0 left-0 z-50 border-b border-(--color-border) bg-[rgba(10,12,16,0.85)] backdrop-blur-md">
+    <header className="fixed top-0 right-0 left-0 z-50 border-b border-(--color-border) bg-(--color-header) backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
         {/* Identité : visible sur toutes les pages */}
         <Link href="/" className="group flex items-center gap-3">
@@ -117,18 +118,22 @@ export default function Header({ profil, competences, realisations }: Props) {
           })}
         </nav>
 
-        {/* Bouton menu mobile */}
-        <button
-          type="button"
-          onClick={() => setMenuOuvert((v) => !v)}
-          aria-expanded={menuOuvert}
-          aria-label="Ouvrir le menu"
-          className="rounded border border-(--color-border) p-2 lg:hidden"
-        >
-          <span className="block h-px w-5 bg-(--color-text)" />
-          <span className="mt-1.5 block h-px w-5 bg-(--color-text)" />
-          <span className="mt-1.5 block h-px w-5 bg-(--color-text)" />
-        </button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+
+          {/* Bouton menu mobile */}
+            <button
+            type="button"
+            onClick={() => setMenuOuvert((v) => !v)}
+            aria-expanded={menuOuvert}
+            aria-label="Ouvrir le menu"
+            className="rounded border border-(--color-border) p-2 lg:hidden"
+          >
+            <span className="block h-px w-5 bg-(--color-text)" />
+            <span className="mt-1.5 block h-px w-5 bg-(--color-text)" />
+            <span className="mt-1.5 block h-px w-5 bg-(--color-text)" />
+          </button>
+        </div>
       </div>
 
       {/* Menu mobile */}

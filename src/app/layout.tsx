@@ -35,7 +35,25 @@ export default async function RootLayout({
   ])
 
   return (
-    <html lang="fr" className={`${inter.variable} ${mono.variable}`}>
+    // suppressHydrationWarning : le script ci-dessous modifie data-theme
+    // avant l'hydratation, ce que React signalerait comme une divergence.
+    <html
+      lang="fr"
+      className={`${inter.variable} ${mono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/*
+          Exécuté avant le premier rendu pour éviter le flash de thème :
+          sans choix enregistré, on ne pose rien et la CSS suit la préférence
+          système via @media prefers-color-scheme.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t}}catch(e){}})()`,
+          }}
+        />
+      </head>
       <body className="min-h-screen">
         <Header profil={profil} competences={competences} realisations={realisations} />
         {/* pt-20 compense la hauteur de l'en-tête fixe. */}
