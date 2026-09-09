@@ -30,11 +30,22 @@ import {
 /**
  * Chaque accesseur interroge Sanity si le projet est configuré, et retombe
  * sinon sur le gabarit local. Une erreur réseau ne doit jamais casser la page.
+ *
+ * Les `tags` rattachent la réponse au cache de Next : le webhook Sanity
+ * (/api/revalidate) appelle revalidateTag(_type) à la publication, ce qui
+ * régénère les seules pages concernées sans rebuild complet.
  */
-async function fetchOr<T>(query: string, params: Record<string, unknown>, fallback: T): Promise<T> {
+async function fetchOr<T>(
+  query: string,
+  params: Record<string, unknown>,
+  fallback: T,
+  tags: string[],
+): Promise<T> {
   if (!client) return fallback
   try {
-    const data = await client.fetch<T>(query, params)
+    const data = await client.fetch<T>(query, params, {
+      next: { tags },
+    })
     return data ?? fallback
   } catch (error) {
     console.error('Sanity fetch failed, using fallback content:', error)
@@ -43,15 +54,17 @@ async function fetchOr<T>(query: string, params: Record<string, unknown>, fallba
 }
 
 export async function getProfil(): Promise<Profil> {
-  return fetchOr(profilQuery, {}, profilFallback)
+  return fetchOr(profilQuery, {}, profilFallback, ['profil'])
 }
 
 export async function getPresentation(): Promise<Presentation> {
-  return fetchOr(presentationQuery, {}, presentationFallback)
+  return fetchOr(presentationQuery, {}, presentationFallback, ['presentation'])
 }
 
 export async function getCompetences(): Promise<Competence[]> {
-  const data = await fetchOr<Competence[]>(competencesQuery, {}, competencesFallback)
+  const data = await fetchOr<Competence[]>(competencesQuery, {}, competencesFallback, [
+    'competence',
+  ])
   return data.length ? data : competencesFallback
 }
 
@@ -74,7 +87,12 @@ export async function getCompetence(slug: string): Promise<Competence | null> {
     }
   }
 
-  return fetchOr<Competence | null>(competenceQuery, { slug }, fallback)
+  // La fiche cite ses réalisations liées : elle doit aussi se régénérer
+  // quand une réalisation change.
+  return fetchOr<Competence | null>(competenceQuery, { slug }, fallback, [
+    'competence',
+    'realisation',
+  ])
 }
 
 export async function getRealisations(): Promise<Realisation[]> {
@@ -82,7 +100,10 @@ export async function getRealisations(): Promise<Realisation[]> {
     ...r,
     competences: competencesDeRealisation(r.slug),
   }))
-  const data = await fetchOr<Realisation[]>(realisationsQuery, {}, withLinks)
+  const data = await fetchOr<Realisation[]>(realisationsQuery, {}, withLinks, [
+    'realisation',
+    'competence',
+  ])
   return data.length ? data : withLinks
 }
 
@@ -95,10 +116,15 @@ export async function getRealisation(slug: string): Promise<Realisation | null> 
         competences: competencesDeRealisation(slug),
       }
     : null
-  return fetchOr<Realisation | null>(realisationQuery, { slug }, fallback)
+  return fetchOr<Realisation | null>(realisationQuery, { slug }, fallback, [
+    'realisation',
+    'competence',
+  ])
 }
 
 export async function getExperiences(): Promise<Experience[]> {
-  const data = await fetchOr<Experience[]>(experiencesQuery, {}, experiencesFallback)
+  const data = await fetchOr<Experience[]>(experiencesQuery, {}, experiencesFallback, [
+    'experience',
+  ])
   return data.length ? data : experiencesFallback
 }
