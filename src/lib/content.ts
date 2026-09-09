@@ -44,6 +44,11 @@ async function fetchOr<T>(
   if (!client) return fallback
   try {
     const data = await client.fetch<T>(query, params, {
+      // Depuis Next 15, fetch n'est plus mis en cache par défaut. Sans
+      // force-cache la réponse n'entre pas dans le Data Cache, donc
+      // revalidateTag n'a rien à invalider et les pages statiques restent
+      // figées sur les données du build.
+      cache: 'force-cache',
       next: { tags },
     })
     return data ?? fallback

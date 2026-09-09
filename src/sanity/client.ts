@@ -9,7 +9,9 @@ export const client = sanityConfigured
       projectId,
       dataset,
       apiVersion,
-      useCdn: process.env.NODE_ENV === 'production',
+      // La fraîcheur est pilotée par les tags + le webhook de revalidation.
+      // Le CDN n'ajouterait que sa propre latence de propagation.
+      useCdn: false,
       perspective: 'published',
     })
   : null
