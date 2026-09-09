@@ -3,6 +3,7 @@
 import { visionTool } from '@sanity/vision'
 import { defineConfig } from 'sanity'
 import { structureTool } from 'sanity/structure'
+import { orderableDocumentListDeskItem } from '@sanity/orderable-document-list'
 
 import { apiVersion, dataset, projectId } from '@/sanity/env'
 import { schemaTypes } from '@/sanity/schemas'
@@ -14,7 +15,7 @@ export default defineConfig({
   schema: { types: schemaTypes },
   plugins: [
     structureTool({
-      structure: (S) =>
+      structure: (S, context) =>
         S.list()
           .title('Portfolio')
           .items([
@@ -30,8 +31,20 @@ export default defineConfig({
                 S.document().schemaType('presentation').documentId('presentation'),
               ),
             S.divider(),
-            S.documentTypeListItem('competence').title('Compétences'),
-            S.documentTypeListItem('realisation').title('Réalisations'),
+            // Listes réordonnables par glisser-déposer : l'ordre est stocké
+            // dans orderRank, et les requêtes du site trient dessus.
+            orderableDocumentListDeskItem({
+              type: 'competence',
+              title: 'Compétences',
+              S,
+              context,
+            }),
+            orderableDocumentListDeskItem({
+              type: 'realisation',
+              title: 'Réalisations',
+              S,
+              context,
+            }),
             S.documentTypeListItem('experience').title('Parcours'),
           ]),
     }),

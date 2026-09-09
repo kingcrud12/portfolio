@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
+import { orderRankField, orderRankOrdering } from '@sanity/orderable-document-list'
 
 /**
  * Une compétence = un article structuré couvrant les 4 notions de la grille :
@@ -17,6 +18,7 @@ export const competence = defineType({
     { name: 'evolution', title: '4. Mon évolution' },
   ],
   fields: [
+    orderRankField({ type: 'competence', hidden: true }),
     defineField({
       name: 'titre',
       title: 'Nom de la compétence',
@@ -55,12 +57,6 @@ export const competence = defineType({
       type: 'number',
       group: 'base',
       validation: (r) => r.required().min(0).max(100),
-    }),
-    defineField({
-      name: 'ordre',
-      title: 'Ordre d’affichage',
-      type: 'number',
-      group: 'base',
     }),
     defineField({
       name: 'resume',
@@ -173,11 +169,7 @@ export const competence = defineType({
     }),
   ],
   orderings: [
-    {
-      title: 'Ordre d’affichage',
-      name: 'ordreAsc',
-      by: [{ field: 'ordre', direction: 'asc' }],
-    },
+    orderRankOrdering,
   ],
   preview: {
     select: { title: 'titre', domaine: 'domaine', niveau: 'niveau' },

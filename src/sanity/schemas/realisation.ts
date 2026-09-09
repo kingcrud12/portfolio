@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity'
+import { orderRankField, orderRankOrdering } from '@sanity/orderable-document-list'
 
 /**
  * Une réalisation = un article structuré couvrant les 7 notions de la grille.
@@ -14,6 +15,7 @@ export const realisation = defineType({
     { name: 'liens', title: 'Compétences liées' },
   ],
   fields: [
+    orderRankField({ type: 'realisation', hidden: true }),
     defineField({
       name: 'titre',
       title: 'Nom évocateur',
@@ -61,12 +63,6 @@ export const realisation = defineType({
       type: 'array',
       of: [{ type: 'string' }],
       options: { layout: 'tags' },
-      group: 'base',
-    }),
-    defineField({
-      name: 'ordre',
-      title: 'Ordre d’affichage',
-      type: 'number',
       group: 'base',
     }),
     defineField({
@@ -123,11 +119,7 @@ export const realisation = defineType({
     }),
   ],
   orderings: [
-    {
-      title: 'Ordre d’affichage',
-      name: 'ordreAsc',
-      by: [{ field: 'ordre', direction: 'asc' }],
-    },
+    orderRankOrdering,
   ],
   preview: {
     select: { title: 'titre', subtitle: 'descriptifCourt', media: 'image' },

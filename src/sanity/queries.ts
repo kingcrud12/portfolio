@@ -12,8 +12,8 @@ export const presentationQuery = groq`*[_type == "presentation"][0]{
   titre, chapeau, valeurs, projet, qualites, interets
 }`
 
-export const competencesQuery = groq`*[_type == "competence"] | order(ordre asc, titre asc){
-  titre, "slug": slug.current, domaine, niveau, ordre, resume
+export const competencesQuery = groq`*[_type == "competence"] | order(orderRank asc){
+  titre, "slug": slug.current, domaine, niveau, resume
 }`
 
 export const competenceQuery = groq`*[_type == "competence" && slug.current == $slug][0]{
@@ -24,12 +24,12 @@ export const competenceQuery = groq`*[_type == "competence" && slug.current == $
     "realisation": realisation->${lienRealisation}
   },
   niveauMaitrise, placeDansProfil, vitesseAcquisition, recul, objectif, formations,
-  "realisations": *[_type == "realisation" && references(^._id)] | order(ordre asc)${lienRealisation}
+  "realisations": *[_type == "realisation" && references(^._id)] | order(orderRank asc)${lienRealisation}
 }`
 
 export const competencesSlugsQuery = groq`*[_type == "competence" && defined(slug.current)][].slug.current`
 
-export const realisationsQuery = groq`*[_type == "realisation"] | order(ordre asc, titre asc){
+export const realisationsQuery = groq`*[_type == "realisation"] | order(orderRank asc){
   titre, "slug": slug.current, descriptifCourt, periode, technologies,
   image, "imageUrl": image.asset->url,
   "competences": competences[]->${lienCompetence}
