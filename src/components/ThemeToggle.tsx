@@ -54,7 +54,7 @@ export default function ThemeToggle() {
       onClick={basculer}
       aria-label={versLeClair ? 'Activer le thème clair' : 'Activer le thème sombre'}
       title={versLeClair ? 'Thème clair' : 'Thème sombre'}
-      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-(--color-border) text-(--color-muted) transition-colors hover:border-(--color-accent) hover:text-(--color-accent)"
+      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-(--color-border) text-(--color-muted) transition-colors hover:border-(--color-accent) hover:text-(--color-accent)"
     >
       {versLeClair ? (
         // Soleil : cliquer mène au thème clair.

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 
 import RichText from '@/components/RichText'
+import TitreSection from '@/components/TitreSection'
 import { getPresentation, getProfil } from '@/lib/content'
 
 export const metadata: Metadata = {
@@ -18,22 +19,32 @@ export default async function PagePresentation() {
 
   const sections = [
     { id: 'valeurs', titre: 'Mes valeurs', contenu: presentation.valeurs },
-    { id: 'projet', titre: 'Mon projet professionnel et personnel', contenu: presentation.projet },
-    { id: 'qualites', titre: 'Mes principales qualités humaines', contenu: presentation.qualites },
-    { id: 'interets', titre: 'Mes principaux centres d’intérêt', contenu: presentation.interets },
+    {
+      id: 'projet',
+      titre: 'Mon projet professionnel et personnel',
+      contenu: presentation.projet,
+    },
+    {
+      id: 'qualites',
+      titre: 'Mes principales qualités humaines',
+      contenu: presentation.qualites,
+    },
+    {
+      id: 'interets',
+      titre: 'Mes principaux centres d’intérêt',
+      contenu: presentation.interets,
+    },
   ]
 
   return (
     <article className="mx-auto max-w-3xl px-5 py-16">
       <header className="border-b border-(--color-border) pb-10">
-        <p className="font-mono text-xs tracking-widest text-(--color-accent) uppercase">
-          Présentation
-        </p>
-        <h1 className="mt-4 text-3xl leading-tight font-bold sm:text-4xl">
+        <p className="surtitre">Présentation</p>
+        <h1 className="mt-4 font-display text-3xl leading-[1.1] font-bold sm:text-[2.5rem]">
           {presentation.titre}
         </h1>
         {presentation.chapeau && (
-          <p className="mt-5 text-lg leading-relaxed text-(--color-muted)">
+          <p className="mt-5 text-lg leading-relaxed text-(--color-prose)">
             {presentation.chapeau}
           </p>
         )}
@@ -58,8 +69,8 @@ export default async function PagePresentation() {
       </header>
 
       {/* Sommaire : rend la structure de l'article immédiatement visible */}
-      <nav aria-label="Sommaire" className="mt-10 rounded-lg border border-(--color-border) bg-(--color-surface) p-5">
-        <p className="font-mono text-xs tracking-widest text-(--color-muted) uppercase">
+      <nav aria-label="Sommaire" className="carte mt-10 p-5">
+        <p className="font-mono text-[11px] tracking-widest text-(--color-muted) uppercase">
           Sommaire
         </p>
         <ol className="mt-3 space-y-1.5">
@@ -79,15 +90,10 @@ export default async function PagePresentation() {
         </ol>
       </nav>
 
-      <div className="mt-12 space-y-14">
+      <div className="mt-14 space-y-14">
         {sections.map((s, i) => (
           <section key={s.id} id={s.id} className="scroll-mt-28">
-            <h2 className="mb-4 flex items-baseline gap-3 text-2xl font-bold">
-              <span className="font-mono text-sm text-(--color-accent)">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              {s.titre}
-            </h2>
+            <TitreSection numero={i + 1}>{s.titre}</TitreSection>
             <RichText value={s.contenu} />
           </section>
         ))}

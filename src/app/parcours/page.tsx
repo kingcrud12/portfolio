@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 
+import EnTetePage from '@/components/EnTetePage'
 import Frise from '@/components/Frise'
 import { getExperiences } from '@/lib/content'
 
@@ -18,19 +19,11 @@ export default async function PageParcours() {
 
   return (
     <div className="mx-auto max-w-4xl px-5 py-16">
-      <header className="max-w-2xl">
-        <p className="font-mono text-xs tracking-widest text-(--color-accent) uppercase">
-          Parcours
-        </p>
-        <h1 className="mt-4 text-3xl font-bold sm:text-4xl">
-          Expériences, formations et certifications
-        </h1>
-        <p className="mt-4 leading-relaxed text-(--color-muted)">
-          Présentées de la plus récente à la plus ancienne. Ouvrez le détail d’une
-          étape pour accéder aux missions et aux liens vers les réalisations et
-          compétences associées.
-        </p>
-      </header>
+      <EnTetePage
+        surtitre="Parcours"
+        titre="Expériences, formations et certifications"
+        chapeau="Présentées de la plus récente à la plus ancienne. Ouvrez le détail d’une étape pour accéder aux missions et aux liens vers les réalisations et compétences associées."
+      />
 
       <div className="mt-12">
         <Frise experiences={triees} />

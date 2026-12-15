@@ -32,7 +32,7 @@ const LIBELLE_TYPE: Record<Experience['type'], string> = {
 }
 
 const COULEUR_TYPE: Record<Experience['type'], string> = {
-  entreprise: '#4ade80',
+  entreprise: 'var(--color-accent)',
   formation: 'var(--color-tech)',
   certification: 'var(--color-human)',
 }
@@ -65,7 +65,7 @@ export default function Frise({ experiences }: { experiences: Experience[] }) {
               aria-hidden
             />
 
-            <div className="rounded-lg border border-(--color-border) bg-(--color-surface)">
+            <div className="carte">
               {/* 1er niveau de lecture */}
               <div className="flex items-start gap-4 p-5">
                 {exp.logoUrl ? (
@@ -115,13 +115,13 @@ export default function Frise({ experiences }: { experiences: Experience[] }) {
                       {periode(exp)}
                     </span>
                     {exp.statut && (
-                      <span className="rounded border border-(--color-border) px-1.5 py-0.5 font-mono text-[10px] text-(--color-muted) capitalize">
+                      <span className="puce capitalize">
                         {exp.statut}
                       </span>
                     )}
                   </div>
 
-                  <h3 className="mt-1.5 font-semibold">{exp.intitule}</h3>
+                  <h3 className="mt-2 font-display text-[17px] font-semibold">{exp.intitule}</h3>
                   <p className="text-sm text-(--color-muted)">
                     {exp.siteWeb ? (
                       <a
@@ -142,7 +142,7 @@ export default function Frise({ experiences }: { experiences: Experience[] }) {
                       type="button"
                       onClick={() => setOuvert(estOuvert ? null : exp.slug)}
                       aria-expanded={estOuvert}
-                      className="mt-3 font-mono text-xs text-(--color-accent) hover:underline"
+                      className="mt-3 inline-flex items-center gap-1.5 rounded-md border border-(--color-border) px-2.5 py-1 font-mono text-xs text-(--color-accent) transition-colors hover:border-(--color-accent) hover:bg-(--color-accent-doux)"
                     >
                       {estOuvert ? '− Masquer le détail' : '+ Voir le détail'}
                     </button>
@@ -175,7 +175,7 @@ export default function Frise({ experiences }: { experiences: Experience[] }) {
                           <li key={r.slug}>
                             <Link
                               href={`/realisations/${r.slug}`}
-                              className="rounded border border-(--color-border) px-2.5 py-1 text-xs transition-colors hover:border-(--color-accent) hover:text-(--color-accent)"
+                              className="puce transition-colors hover:border-(--color-accent) hover:text-(--color-accent)"
                             >
                               {r.titre}
                             </Link>
@@ -195,7 +195,7 @@ export default function Frise({ experiences }: { experiences: Experience[] }) {
                           <li key={c.slug}>
                             <Link
                               href={`/competences/${c.slug}`}
-                              className="rounded border border-(--color-border) px-2.5 py-1 text-xs transition-colors hover:border-(--color-accent) hover:text-(--color-accent)"
+                              className="puce transition-colors hover:border-(--color-accent) hover:text-(--color-accent)"
                             >
                               {c.titre}
                             </Link>

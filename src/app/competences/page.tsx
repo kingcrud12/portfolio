@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
+import EnTetePage from '@/components/EnTetePage'
 import SchemaCompetences from '@/components/SchemaCompetences'
 import { getCompetences } from '@/lib/content'
 import type { Competence } from '@/sanity/types'
@@ -23,16 +24,17 @@ function Groupe({
   if (!competences.length) return null
   return (
     <section>
-      <h2 className="font-mono text-sm tracking-widest uppercase" style={{ color: couleur }}>
-        {titre}{' '}
-        <span className="text-(--color-muted)">({competences.length})</span>
+      <h2 className="flex items-center gap-3 border-b border-(--color-border) pb-3 font-mono text-sm tracking-widest uppercase">
+        <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: couleur }} />
+        <span style={{ color: couleur }}>{titre}</span>
+        <span className="text-(--color-muted)">{competences.length}</span>
       </h2>
-      <div className="mt-5 grid gap-3 sm:grid-cols-2">
+      <div className="mt-6 grid gap-4 sm:grid-cols-2">
         {competences.map((c) => (
           <Link
             key={c.slug}
             href={`/competences/${c.slug}`}
-            className="group rounded-lg border border-(--color-border) bg-(--color-surface) p-5 transition-colors hover:border-(--color-accent)"
+            className="carte group p-5"
           >
             <div className="flex items-start justify-between gap-3">
               <h3 className="font-semibold transition-colors group-hover:text-(--color-accent)">
@@ -46,7 +48,11 @@ function Groupe({
               {c.resume}
             </p>
             {/* Barre de niveau : comparaison visuelle immédiate */}
-            <div className="mt-4 h-1 rounded-full bg-(--color-surface-2)">
+            <div
+              className="mt-4 h-1 rounded-full bg-(--color-surface-2)"
+              role="img"
+              aria-label={`Niveau ${c.niveau} sur 100`}
+            >
               <div
                 className="h-1 rounded-full"
                 style={{ width: `${c.niveau}%`, backgroundColor: couleur }}
@@ -66,27 +72,23 @@ export default async function PageCompetences() {
 
   return (
     <div className="mx-auto max-w-6xl px-5 py-16">
-      <header className="max-w-2xl">
-        <p className="font-mono text-xs tracking-widest text-(--color-accent) uppercase">
-          Compétences
-        </p>
-        <h1 className="mt-4 text-3xl font-bold sm:text-4xl">
-          Un profil en {competences.length} compétences
-        </h1>
-        <p className="mt-4 leading-relaxed text-(--color-muted)">
-          Le schéma ci-dessous situe chaque compétence par rapport aux autres, en
-          distinguant deux domaines : {techniques.length} compétences techniques et{' '}
-          {humaines.length} compétences humaines.
-        </p>
-      </header>
+      <EnTetePage
+        surtitre="Compétences"
+        titre={`Un profil en ${competences.length} compétences`}
+        chapeau={`Le schéma ci-dessous situe chaque compétence par rapport aux autres, en distinguant deux domaines : ${techniques.length} compétences techniques et ${humaines.length} compétences humaines.`}
+      />
 
       <div className="mt-12">
         <SchemaCompetences competences={competences} />
       </div>
 
-      <div className="mt-16 space-y-12">
-        <Groupe titre="Compétences techniques" couleur="var(--color-tech)" competences={techniques} />
-        <Groupe titre="Compétences humaines" couleur="var(--color-human)" competences={humaines} />
+      <div className="mt-16 space-y-14">
+        <Groupe
+          titre="Techniques"
+          couleur="var(--color-tech)"
+          competences={techniques}
+        />
+        <Groupe titre="Humaines" couleur="var(--color-human)" competences={humaines} />
       </div>
     </div>
   )

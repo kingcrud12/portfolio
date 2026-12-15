@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import RichText from '@/components/RichText'
+import TitreSection from '@/components/TitreSection'
 import { getRealisation, getRealisations } from '@/lib/content'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -62,8 +63,10 @@ export default async function PageRealisation({ params }: Props) {
           </nav>
 
           <header className="mt-5 border-b border-(--color-border) pb-8">
-            <h1 className="text-3xl font-bold sm:text-4xl">{realisation.titre}</h1>
-            <p className="mt-4 text-lg leading-relaxed text-(--color-muted)">
+            <h1 className="font-display text-3xl font-bold sm:text-[2.5rem] sm:leading-[1.1]">
+              {realisation.titre}
+            </h1>
+            <p className="mt-4 text-lg leading-relaxed text-(--color-prose)">
               {realisation.descriptifCourt}
             </p>
 
@@ -72,7 +75,7 @@ export default async function PageRealisation({ params }: Props) {
                 {realisation.technologies.map((t) => (
                   <li
                     key={t}
-                    className="rounded border border-(--color-border) px-2.5 py-1 font-mono text-[11px] text-(--color-tech)"
+                    className="puce text-(--color-tech)"
                   >
                     {t}
                   </li>
@@ -89,7 +92,7 @@ export default async function PageRealisation({ params }: Props) {
                       href={lien.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-(--color-border) px-3.5 py-1.5 text-[13px] text-(--color-muted) transition-colors hover:border-(--color-accent) hover:text-(--color-accent)"
+                      className="puce px-3.5 py-1.5 text-[13px] transition-colors hover:border-(--color-accent) hover:text-(--color-accent)"
                     >
                       {lien.libelle}
                       <svg
@@ -118,19 +121,14 @@ export default async function PageRealisation({ params }: Props) {
               alt={realisation.titre}
               width={1200}
               height={675}
-              className="mt-8 w-full rounded-lg border border-(--color-border) object-cover"
+              className="mt-8 w-full rounded-xl border border-(--color-border) object-cover shadow-(--shadow-carte-active)"
             />
           )}
 
           <div className="mt-12 space-y-14">
             {sections.map((s, i) => (
               <section key={s.id} id={s.id} className="scroll-mt-28">
-                <h2 className="mb-4 flex items-baseline gap-3 text-2xl font-bold">
-                  <span className="font-mono text-sm text-(--color-accent)">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  {s.titre}
-                </h2>
+                <TitreSection numero={i + 1}>{s.titre}</TitreSection>
                 <RichText value={s.contenu} />
               </section>
             ))}
@@ -138,16 +136,14 @@ export default async function PageRealisation({ params }: Props) {
 
           {/* Navigation circulaire : compétences rattachées */}
           <section className="mt-16 border-t border-(--color-border) pt-8">
-            <h2 className="font-mono text-sm tracking-widest text-(--color-accent) uppercase">
-              Compétences mobilisées dans cette réalisation
-            </h2>
+            <h2 className="surtitre">Compétences mobilisées dans cette réalisation</h2>
             {realisation.competences?.length ? (
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                 {realisation.competences.map((c) => (
                   <li key={c.slug}>
                     <Link
                       href={`/competences/${c.slug}`}
-                      className="flex items-center justify-between gap-3 rounded-lg border border-(--color-border) bg-(--color-surface) p-4 transition-colors hover:border-(--color-accent)"
+                      className="carte flex items-center justify-between gap-3 p-4"
                     >
                       <span className="text-sm font-medium">{c.titre}</span>
                       <span

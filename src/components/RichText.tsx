@@ -17,7 +17,7 @@ const components: PortableTextComponents = {
             alt={value?.alt ?? ''}
             width={1200}
             height={675}
-            className="rounded-lg border border-(--color-border)"
+            className="w-full rounded-xl border border-(--color-border)"
           />
           {value?.alt && (
             <figcaption className="mt-2 text-xs text-(--color-muted)">
