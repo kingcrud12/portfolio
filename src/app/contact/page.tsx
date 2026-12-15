@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 
-import EnTetePage from '@/components/EnTetePage'
 import { getProfil } from '@/lib/content'
 
 export const metadata: Metadata = {
@@ -37,13 +36,18 @@ export default async function PageContact() {
 
   return (
     <div className="mx-auto max-w-3xl px-5 py-16">
-      <EnTetePage
-        surtitre="Contact"
-        titre="Me joindre"
-        chapeau="Une question, une proposition de collaboration ou un projet à discuter : voici comment me contacter directement."
-      />
+      <header className="max-w-2xl">
+        <p className="font-mono text-xs tracking-widest text-(--color-accent) uppercase">
+          Contact
+        </p>
+        <h1 className="mt-4 text-3xl font-bold sm:text-4xl">Me joindre</h1>
+        <p className="mt-4 leading-relaxed text-(--color-muted)">
+          Une question, une proposition de collaboration ou un projet à discuter :
+          voici comment me contacter directement.
+        </p>
+      </header>
 
-      <div className="carte mt-12 p-6 sm:p-8">
+      <div className="mt-12 rounded-lg border border-(--color-border) bg-(--color-surface) p-6 sm:p-8">
         <div className="flex items-center gap-4 border-b border-(--color-border) pb-6">
           {profil.photoUrl ? (
             <Image
@@ -60,7 +64,7 @@ export default async function PageContact() {
             </span>
           )}
           <div>
-            <p className="font-display text-lg font-semibold">
+            <p className="text-lg font-semibold">
               {profil.prenom} {profil.nom}
             </p>
             <p className="font-mono text-sm text-(--color-muted)">{profil.titre}</p>
@@ -91,7 +95,10 @@ export default async function PageContact() {
         </dl>
 
         {profil.email && (
-          <a href={`mailto:${profil.email}`} className="bouton bouton-principal mt-8">
+          <a
+            href={`mailto:${profil.email}`}
+            className="mt-8 inline-block rounded-md bg-(--color-accent) px-5 py-2.5 font-mono text-sm font-medium text-(--color-bg) transition-colors hover:bg-(--color-accent-dim)"
+          >
             Envoyer un message
           </a>
         )}

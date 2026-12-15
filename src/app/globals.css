@@ -1,49 +1,28 @@
 @import 'tailwindcss';
 
-/*
- * Direction visuelle — « Signal ».
- *
- * Neutres charbon légèrement froids ; un seul orange signal porte TOUTE
- * l'interaction (liens, boutons, survol, focus) ; le bleu et le vert d'eau ne
- * servent jamais à décorer : ils encodent les deux domaines de compétences.
- * Trois familles, chacune avec un rôle : Bricolage Grotesque pour les titres,
- * Public Sans pour le texte courant, IBM Plex Mono pour les repères, chiffres
- * et libellés d'interface.
- * Mise en page : une colonne de 1152 px, des cartes à bord unique, des repères
- * chiffrés en mono alignés sur une grille.
- */
 @theme {
-  --color-bg: #101215;
-  --color-surface: #16191e;
-  --color-surface-2: #1d2127;
-  --color-border: #31373f;
-  --color-border-fort: #454d59;
-  --color-text: #eceef1;
-  --color-prose: #c3c8d0;
-  --color-muted: #8d949f;
-  --color-accent: #ff8551;
-  --color-accent-dim: #ff6a2c;
-  /* Aplat d'accent très dilué : fonds de pastilles et d'états actifs. */
-  --color-accent-doux: rgba(255, 133, 81, 0.13);
-  --color-tech: #76b4f0;
-  --color-human: #5cc5a3;
-  --color-header: rgba(16, 18, 21, 0.72);
-  --color-grid: rgba(49, 55, 63, 0.55);
+  --color-bg: #0a0c10;
+  --color-surface: #11151c;
+  --color-surface-2: #161b24;
+  --color-border: #232a36;
+  --color-text: #e4e9f2;
+  --color-muted: #8b97ab;
+  --color-accent: #4ade80;
+  --color-accent-dim: #22c55e;
+  --color-tech: #38bdf8;
+  --color-human: #c084fc;
+  /* Tirés du code : corps de texte des articles, fond de l'en-tête, grille de fond. */
+  --color-prose: #c8d1e0;
+  --color-header: rgba(10, 12, 16, 0.85);
+  --color-grid: rgba(35, 42, 54, 0.5);
 
-  --font-display: var(--font-bricolage), 'Bricolage Grotesque', ui-sans-serif,
-    system-ui, sans-serif;
-  --font-sans: var(--font-public-sans), 'Public Sans', ui-sans-serif, system-ui,
-    sans-serif;
-  --font-mono: var(--font-plex-mono), 'IBM Plex Mono', ui-monospace,
-    SFMono-Regular, Menlo, monospace;
-
-  --shadow-carte: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-carte-active: 0 14px 30px -14px rgba(0, 0, 0, 0.75);
-  --shadow-menu: 0 18px 40px -18px rgba(0, 0, 0, 0.8);
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
 }
 
+
 /*
- * Thème clair. Le sombre reste la définition par défaut (@theme ci-dessus) ;
+ * Thème clair. Le thème sombre reste la définition par défaut (@theme ci-dessus) ;
  * on ne redéfinit ici que les tokens, jamais les règles qui les utilisent.
  *
  * Deux sélecteurs, dans cet ordre :
@@ -53,51 +32,37 @@
  * manuel pour le sombre.
  */
 :root[data-theme='light'] {
-  --color-bg: #f4f2ef;
+  --color-bg: #f6f7f9;
   --color-surface: #ffffff;
-  --color-surface-2: #eceae6;
-  --color-border: #d2cdc6;
-  --color-border-fort: #b6b0a7;
-  --color-text: #17191c;
-  --color-prose: #3c4046;
-  --color-muted: #6a6f78;
-  --color-accent: #b8440f;
-  --color-accent-dim: #8f330a;
-  --color-accent-doux: rgba(184, 68, 15, 0.1);
-  --color-tech: #1d5fa8;
-  --color-human: #0b6e52;
-  --color-header: rgba(244, 242, 239, 0.75);
-  --color-grid: rgba(120, 112, 100, 0.18);
-
-  --shadow-carte: 0 1px 2px rgba(23, 25, 28, 0.06);
-  --shadow-carte-active: 0 14px 30px -16px rgba(23, 25, 28, 0.28);
-  --shadow-menu: 0 18px 40px -20px rgba(23, 25, 28, 0.35);
-
+  --color-surface-2: #eceff4;
+  --color-border: #d5dbe4;
+  --color-text: #10151d;
+  --color-muted: #556072;
+  --color-accent: #15803d;
+  --color-accent-dim: #166534;
+  --color-tech: #0369a1;
+  --color-human: #7e22ce;
+  --color-prose: #333d4d;
+  --color-header: rgba(246, 247, 249, 0.85);
+  --color-grid: rgba(120, 132, 150, 0.22);
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
-    --color-bg: #f4f2ef;
+    --color-bg: #f6f7f9;
     --color-surface: #ffffff;
-    --color-surface-2: #eceae6;
-    --color-border: #d2cdc6;
-    --color-border-fort: #b6b0a7;
-    --color-text: #17191c;
-    --color-prose: #3c4046;
-    --color-muted: #6a6f78;
-    --color-accent: #b8440f;
-    --color-accent-dim: #8f330a;
-    --color-accent-doux: rgba(184, 68, 15, 0.1);
-    --color-tech: #1d5fa8;
-    --color-human: #0b6e52;
-    --color-header: rgba(244, 242, 239, 0.75);
-    --color-grid: rgba(120, 112, 100, 0.18);
-
-    --shadow-carte: 0 1px 2px rgba(23, 25, 28, 0.06);
-    --shadow-carte-active: 0 14px 30px -16px rgba(23, 25, 28, 0.28);
-    --shadow-menu: 0 18px 40px -20px rgba(23, 25, 28, 0.35);
-
+    --color-surface-2: #eceff4;
+    --color-border: #d5dbe4;
+    --color-text: #10151d;
+    --color-muted: #556072;
+    --color-accent: #15803d;
+    --color-accent-dim: #166534;
+    --color-tech: #0369a1;
+    --color-human: #7e22ce;
+    --color-prose: #333d4d;
+    --color-header: rgba(246, 247, 249, 0.85);
+    --color-grid: rgba(120, 132, 150, 0.22);
     color-scheme: light;
   }
 }
@@ -108,6 +73,9 @@
 
 html {
   color-scheme: dark;
+}
+
+html {
   scroll-behavior: smooth;
   /* Compense l'en-tête fixe lors des ancres internes. */
   scroll-padding-top: 6rem;
@@ -115,54 +83,12 @@ html {
 
 body {
   background-color: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
   transition:
     background-color 0.2s ease,
     color 0.2s ease;
-}
-
-/* Les titres sont posés par le display, jamais par le corps de texte. */
-h1,
-h2,
-h3 {
-  font-family: var(--font-display);
-  text-wrap: balance;
-  letter-spacing: -0.015em;
-}
-
-/* Les chiffres s'alignent partout où ils se comparent en colonne. */
-.font-mono,
-.tabulaire {
-  font-variant-numeric: tabular-nums;
-}
-
-/* Un seul anneau de focus pour tout le site, visible sur les deux thèmes. */
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-  border-radius: 3px;
-}
-
-/* Lien d'évitement : premier élément focusable de chaque page. */
-.lien-evitement {
-  position: fixed;
-  top: 0.75rem;
-  left: 0.75rem;
-  z-index: 100;
-  transform: translateY(-200%);
-  border-radius: 0.5rem;
-  background-color: var(--color-accent);
-  padding: 0.6rem 1rem;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  color: var(--color-bg);
-  transition: transform 0.15s ease;
-}
-.lien-evitement:focus {
-  transform: translateY(0);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
 /* Fond technique discret : grille légère derrière le contenu. */
@@ -173,96 +99,20 @@ h3 {
   background-size: 64px 64px;
 }
 
-/*
- * Vocabulaire de composants. Tout ce qui se répète d'une page à l'autre
- * (carte, pastille, surtitre, bouton) passe par ces classes, pour que les
- * bords, les rayons et les transitions restent identiques partout.
- */
-.carte {
-  border: 1px solid var(--color-border);
-  border-radius: 0.75rem;
-  background-color: var(--color-surface);
-  box-shadow: var(--shadow-carte);
-  transition:
-    border-color 0.18s ease,
-    box-shadow 0.18s ease,
-    transform 0.18s ease;
-}
-
-a.carte:hover,
-.carte-cliquable:hover {
-  border-color: var(--color-accent);
-  box-shadow: var(--shadow-carte-active);
-  transform: translateY(-2px);
-}
-
-.surtitre {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
-
-.puce {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  padding: 0.2rem 0.6rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  color: var(--color-muted);
-  white-space: nowrap;
-}
-
-.bouton {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border-radius: 0.5rem;
-  padding: 0.7rem 1.1rem;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  transition:
-    background-color 0.18s ease,
-    border-color 0.18s ease,
-    color 0.18s ease;
-}
-.bouton-principal {
-  background-color: var(--color-accent);
-  color: var(--color-bg);
-}
-.bouton-principal:hover {
-  background-color: var(--color-accent-dim);
-}
-.bouton-secondaire {
-  border: 1px solid var(--color-border-fort);
-  color: var(--color-text);
-}
-.bouton-secondaire:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-}
-
 /* Style des articles issus du CMS. */
 .prose-portfolio {
-  color: var(--color-prose);
-  font-size: 1.0625rem;
+  color: var(--color-text);
   line-height: 1.75;
-  /* Garde le texte courant autour de 65 caractères. */
-  max-width: 68ch;
 }
 .prose-portfolio p {
   margin-bottom: 1.25rem;
+  color: var(--color-prose);
 }
 .prose-portfolio h3 {
-  font-family: var(--font-display);
-  font-size: 1.1875rem;
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
   font-weight: 600;
-  color: var(--color-text);
+  color: var(--color-accent);
   margin-top: 2rem;
   margin-bottom: 0.75rem;
 }
@@ -280,6 +130,7 @@ a.carte:hover,
 .prose-portfolio ol {
   margin-bottom: 1.25rem;
   padding-left: 1.5rem;
+  color: var(--color-prose);
 }
 .prose-portfolio ul {
   list-style-type: disc;
@@ -289,9 +140,6 @@ a.carte:hover,
 }
 .prose-portfolio li {
   margin-bottom: 0.375rem;
-}
-.prose-portfolio li::marker {
-  color: var(--color-accent);
 }
 .prose-portfolio blockquote {
   border-left: 2px solid var(--color-accent);
@@ -303,11 +151,7 @@ a.carte:hover,
 .prose-portfolio a {
   color: var(--color-accent);
   text-decoration: underline;
-  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-}
-.prose-portfolio a:hover {
-  color: var(--color-accent-dim);
 }
 .prose-portfolio code {
   font-family: var(--font-mono);
@@ -332,9 +176,5 @@ a.carte:hover,
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
-  }
-  a.carte:hover,
-  .carte-cliquable:hover {
-    transform: none;
   }
 }

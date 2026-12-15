@@ -3,7 +3,6 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import RichText from '@/components/RichText'
-import TitreSection from '@/components/TitreSection'
 import { getCompetence, getCompetences } from '@/lib/content'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -57,10 +56,8 @@ export default async function PageCompetence({ params }: Props) {
           </nav>
 
           <header className="mt-5 border-b border-(--color-border) pb-8">
-            <h1 className="font-display text-3xl font-bold sm:text-[2.5rem] sm:leading-[1.1]">
-              {competence.titre}
-            </h1>
-            <p className="mt-4 text-lg leading-relaxed text-(--color-prose)">
+            <h1 className="text-3xl font-bold sm:text-4xl">{competence.titre}</h1>
+            <p className="mt-4 text-lg leading-relaxed text-(--color-muted)">
               {competence.resume}
             </p>
 
@@ -80,20 +77,26 @@ export default async function PageCompetence({ params }: Props) {
           <div className="mt-12 space-y-14">
             {/* 1. Définition */}
             <section id="definition" className="scroll-mt-28">
-              <TitreSection numero={1}>Ma définition</TitreSection>
+              <h2 className="mb-4 flex items-baseline gap-3 text-2xl font-bold">
+                <span className="font-mono text-sm text-(--color-accent)">01</span>
+                Ma définition
+              </h2>
               <RichText value={competence.definition} />
             </section>
 
             {/* 2. Éléments de preuve */}
             {competence.anecdotes?.length ? (
               <section id="preuves" className="scroll-mt-28">
-                <TitreSection numero={2}>Mes éléments de preuve</TitreSection>
+                <h2 className="mb-4 flex items-baseline gap-3 text-2xl font-bold">
+                  <span className="font-mono text-sm text-(--color-accent)">02</span>
+                  Mes éléments de preuve
+                </h2>
 
                 <div className="space-y-8">
                   {competence.anecdotes.map((a, i) => (
                     <article
                       key={a.titre + i}
-                      className="carte p-6"
+                      className="rounded-lg border border-(--color-border) bg-(--color-surface) p-6"
                     >
                       <h3 className="text-lg font-semibold">{a.titre}</h3>
                       <div className="mt-3">
@@ -137,7 +140,10 @@ export default async function PageCompetence({ params }: Props) {
             {/* 3. Autocritique */}
             {autocritique.length > 0 && (
               <section id="autocritique" className="scroll-mt-28">
-                <TitreSection numero={3}>Mon autocritique</TitreSection>
+                <h2 className="mb-4 flex items-baseline gap-3 text-2xl font-bold">
+                  <span className="font-mono text-sm text-(--color-accent)">03</span>
+                  Mon autocritique
+                </h2>
                 <div className="space-y-6">
                   {autocritique.map((bloc) => (
                     <div key={bloc.titre}>
@@ -153,7 +159,10 @@ export default async function PageCompetence({ params }: Props) {
 
             {/* 4. Évolution */}
             <section id="evolution" className="scroll-mt-28">
-              <TitreSection numero={4}>Mon évolution dans cette compétence</TitreSection>
+              <h2 className="mb-4 flex items-baseline gap-3 text-2xl font-bold">
+                <span className="font-mono text-sm text-(--color-accent)">04</span>
+                Mon évolution dans cette compétence
+              </h2>
               {competence.objectif && (
                 <div className="mb-6">
                   <h3 className="font-mono text-sm font-semibold">
@@ -177,14 +186,16 @@ export default async function PageCompetence({ params }: Props) {
 
           {/* Navigation circulaire : réalisations rattachées */}
           <section className="mt-16 border-t border-(--color-border) pt-8">
-            <h2 className="surtitre">Réalisations rattachées à cette compétence</h2>
+            <h2 className="font-mono text-sm tracking-widest text-(--color-accent) uppercase">
+              Réalisations rattachées à cette compétence
+            </h2>
             {competence.realisations?.length ? (
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                 {competence.realisations.map((r) => (
                   <li key={r.slug}>
                     <Link
                       href={`/realisations/${r.slug}`}
-                      className="carte block p-4 text-sm font-medium transition-colors hover:text-(--color-accent)"
+                      className="block rounded-lg border border-(--color-border) bg-(--color-surface) p-4 text-sm font-medium transition-colors hover:border-(--color-accent) hover:text-(--color-accent)"
                     >
                       {r.titre}
                     </Link>
