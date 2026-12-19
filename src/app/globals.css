@@ -160,6 +160,27 @@ body {
   letter-spacing: -0.01em;
 }
 
+/* Déclaration traversée au défilement : plus grande que le titre de section,
+   plus serrée, interlignage court. C'est le seul endroit du site où le texte
+   occupe l'écran entier. */
+.t-declaration {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 5.2vw, 4.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+/* Paragraphe d'appui qui suit la déclaration : même traitement, deux fois
+   plus petit. */
+.t-appui {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 2.4vw, 2rem);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
 /* Étiquette : la voix « donnée ». Mono, petite, espacée, jamais en gras. */
 .tag {
   font-family: var(--font-mono);
