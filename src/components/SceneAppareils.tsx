@@ -4,46 +4,59 @@ import Image from 'next/image'
 import { useEffect, useState } from 'react'
 
 /**
- * Scène d'appareils de la hero.
+ * Scène de la hero.
  *
- * Les deux supports se relaient en continu : l'iPhone montre Flyxy, puis
- * s'efface vers le haut pour laisser la place à l'ordinateur qui montre Root
- * Academy, lequel s'efface à son tour. Le mobile et le web, les deux faces du
- * métier, à tour de rôle.
+ * Trois vues se relaient en continu : l'iPhone qui montre Flyxy, l'ordinateur
+ * qui montre Root Academy, et le portrait détouré. Les deux premières disent
+ * ce que je livre, la troisième dit qui le livre.
  *
- * L'alternance est portée par un simple état booléen : la scène ne dépend ni
- * du défilement, ni de la hauteur de la page, et se comporte donc de la même
- * façon sur un téléphone et sur un grand écran.
+ * Chaque vue occupe la même case de grille. Celle qui s'en va monte et
+ * s'efface, celle qui arrive remonte du bas : le sens de la transition dépend
+ * de l'état, porté par l'attribut data-etat et traité en CSS.
  */
 
-/** Temps d'affichage de chaque appareil, transition comprise. */
+/** Temps d'affichage de chaque vue, transition comprise. */
 const DUREE = 5000
 
+type Etat = 'actif' | 'sorti' | 'attente'
+
 export default function SceneAppareils() {
-  const [surOrdinateur, setSurOrdinateur] = useState(false)
+  const [index, setIndex] = useState(0)
+  const [precedent, setPrecedent] = useState(-1)
   const [anime, setAnime] = useState(true)
 
   useEffect(() => {
-    // Réglage sobre : on s'en tient au téléphone, sans alternance.
+    // Réglage sobre : on s'en tient à la première vue, sans alternance.
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setAnime(false)
       return
     }
 
-    const minuteur = setInterval(() => setSurOrdinateur((v) => !v), DUREE)
+    const minuteur = setInterval(() => {
+      setIndex((i) => {
+        setPrecedent(i)
+        return (i + 1) % 3
+      })
+    }, DUREE)
+
     return () => clearInterval(minuteur)
   }, [])
 
-  const scene = anime && surOrdinateur ? 1 : 0
+  const etat = (i: number): Etat => {
+    if (!anime) return i === 0 ? 'actif' : 'attente'
+    if (i === index) return 'actif'
+    if (i === precedent) return 'sorti'
+    return 'attente'
+  }
 
   return (
-    <div
-      className="scene mx-auto w-full max-w-[40rem]"
-      style={{ ['--scene' as string]: scene }}
-      aria-live="off"
-    >
-      {/* iPhone — la capture porte déjà son châssis */}
-      <div className="scene-phone w-[min(17rem,70vw)]" aria-hidden={scene === 1}>
+    <div className="stage mx-auto w-full max-w-[40rem]">
+      {/* 1. iPhone — la capture porte déjà son châssis */}
+      <div
+        className="stage-item w-[min(17rem,70vw)] justify-self-center"
+        data-etat={etat(0)}
+        aria-hidden={etat(0) !== 'actif'}
+      >
         <Image
           src="/images/flyxy-carte.png"
           alt="Flyxy : carte des prochains départs, sur iPhone"
@@ -55,8 +68,12 @@ export default function SceneAppareils() {
         <p className="tag mt-5 text-center">Flyxy — iOS</p>
       </div>
 
-      {/* Ordinateur portable — châssis dessiné en CSS */}
-      <div className="scene-laptop w-full" aria-hidden={scene === 0}>
+      {/* 2. Ordinateur portable — châssis dessiné en CSS */}
+      <div
+        className="stage-item w-full self-center"
+        data-etat={etat(1)}
+        aria-hidden={etat(1) !== 'actif'}
+      >
         <div className="laptop-screen">
           {/* L'écran prend la proportion exacte de la capture : aucun
               recadrage, aucune bande noire. */}
@@ -71,6 +88,22 @@ export default function SceneAppareils() {
         </div>
         <div className="laptop-base" />
         <p className="tag mt-5 text-center">Root Academy — Web</p>
+      </div>
+
+      {/* 3. Portrait détouré — sans cadre : c'est tout l'intérêt du détourage */}
+      <div
+        className="stage-item w-[min(24rem,80vw)] justify-self-center self-center"
+        data-etat={etat(2)}
+        aria-hidden={etat(2) !== 'actif'}
+      >
+        <Image
+          src="/images/yann-decoupe.png"
+          alt="Yann Dipita"
+          width={576}
+          height={512}
+          className="portrait-fade h-auto w-full"
+        />
+        <p className="tag mt-5 text-center">Yann Dipita — Paris</p>
       </div>
     </div>
   )
