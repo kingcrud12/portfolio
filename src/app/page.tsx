@@ -131,10 +131,10 @@ export default async function Accueil() {
         </p>
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-          <Link href="/realisations" className="btn btn-ink">
+          <Link href="/realisations" className="btn btn-jumbo btn-ink">
             Voir les réalisations
           </Link>
-          <Link href="/contact" className="btn btn-line">
+          <Link href="/contact" className="btn btn-jumbo btn-line">
             Me contacter
           </Link>
         </div>

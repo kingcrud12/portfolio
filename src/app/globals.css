@@ -299,18 +299,28 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.625rem;
-  padding: 0.875rem 1.625rem;
+  /* Métriques relevées sur la référence : 12 px de corps, interligne 20 px,
+     12/25 px de marge intérieure, chasse de 2 px, aucun rayon, fondu 0,4 s. */
+  padding: 12px 25px;
   border: 1px solid transparent;
   border-radius: 0;
-  font-size: 0.75rem;
+  font-size: 12px;
+  line-height: 20px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  line-height: 1;
   transition:
-    background-color 0.25s ease,
-    color 0.25s ease,
-    border-color 0.25s ease;
+    background-color 0.4s,
+    color 0.4s,
+    border-color 0.4s,
+    opacity 0.4s;
+}
+
+/* Bouton d'ouverture, plus large : 14 px de corps, 16/35 px de marge. */
+.btn-jumbo {
+  padding: 16px 35px;
+  font-size: 14px;
+  line-height: 26px;
 }
 
 .btn-ink {
@@ -320,9 +330,14 @@ body {
 }
 
 .btn-ink:hover {
-  background-color: var(--color-accent);
-  border-color: var(--color-accent);
+  background-color: #32343a;
+  border-color: #32343a;
   color: #ffffff;
+}
+
+.btn-ink:active {
+  background-color: #43464d;
+  border-color: #43464d;
 }
 
 .btn-accent {
