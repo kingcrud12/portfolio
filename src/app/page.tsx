@@ -48,15 +48,15 @@ export default function Accueil() {
             texte:
               'Je transforme un besoin en produit qui tourne. Du premier atelier jusqu\u2019au déploiement, sans rupture ni intermédiaire. Du logiciel livré, testé, maintenu.',
             className: 't-declaration',
-            largeur: 'max-w-5xl',
+            largeur: 'max-w-3xl',
           },
           {
             texte:
               'Des applications publiées sur l\u2019App Store et Google Play, des plateformes web en production : le mobile, le web et l\u2019automatisation des tests sont trois métiers que je pratique ensemble, et c\u2019est ce qui me permet de livrer vite sans livrer fragile.',
             className: 't-appui',
-            largeur: 'max-w-3xl',
+            largeur: 'max-w-xl',
             aligne: 'droite',
-            espace: 'mt-12 sm:mt-16',
+            espace: 'mt-10 sm:mt-12',
           },
         ]}
       />
