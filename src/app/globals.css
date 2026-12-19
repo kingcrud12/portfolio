@@ -416,14 +416,6 @@ body {
   }
 }
 
-/* Portrait détouré : la photo d'origine s'arrête net au bas du buste, ce qui
-   laisserait une coupe horizontale franche sur le fond crème. Un dégradé de
-   masque éteint les derniers pour cent, et la silhouette se fond dans la
-   page au lieu d'être tranchée. */
-.portrait-fade {
-  mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
-}
-
 /* --- Châssis d'ordinateur portable ---------------------------------------
    Dessiné en CSS plutôt qu'en image : il suit le thème, reste net à toutes
    les tailles et ne pèse rien. L'écran est au ratio 16/10, le socle évoque

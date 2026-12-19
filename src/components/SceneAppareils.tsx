@@ -101,7 +101,7 @@ export default function SceneAppareils() {
           alt="Yann Dipita"
           width={576}
           height={512}
-          className="portrait-fade h-auto w-full"
+          className="h-auto w-full"
         />
         <p className="tag mt-5 text-center">Yann Dipita — Paris</p>
       </div>
