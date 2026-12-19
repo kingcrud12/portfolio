@@ -38,7 +38,7 @@ export default function SceneAppareils() {
 
   return (
     <div
-      className="scene mx-auto w-full max-w-lg"
+      className="scene mx-auto w-full max-w-[40rem]"
       style={{ ['--scene' as string]: scene }}
       aria-live="off"
     >
@@ -58,14 +58,16 @@ export default function SceneAppareils() {
       {/* Ordinateur portable — châssis dessiné en CSS */}
       <div className="scene-laptop w-full" aria-hidden={scene === 0}>
         <div className="laptop-screen">
-          <div className="relative aspect-[16/10] bg-surface">
-            <div className="grid-paper absolute inset-0" />
-            <p className="tag absolute inset-0 flex items-center justify-center text-center">
-              Root Academy
-              <br />
-              capture à ajouter
-            </p>
-          </div>
+          {/* L'écran prend la proportion exacte de la capture : aucun
+              recadrage, aucune bande noire. */}
+          <Image
+            src="/images/root_academy.png"
+            alt="Root Academy : catalogue des formations les plus suivies"
+            width={3009}
+            height={1573}
+            sizes="(max-width: 1024px) 90vw, 640px"
+            className="block h-auto w-full"
+          />
         </div>
         <div className="laptop-base" />
         <p className="tag mt-5 text-center">Root Academy — Web</p>

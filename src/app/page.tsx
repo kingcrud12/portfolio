@@ -11,7 +11,7 @@ import { profil } from '@/content'
 export default function Accueil() {
   return (
     <section className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-[1400px] flex-col justify-center px-6 py-16 sm:px-10">
-      <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+      <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
         {/* Texte */}
         <div>
           <p className="tag">{profil.ville ? `Portfolio — ${profil.ville}` : 'Portfolio'}</p>
