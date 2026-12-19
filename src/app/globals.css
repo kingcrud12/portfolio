@@ -365,14 +365,15 @@ body {
 /* --------------------------------------------------------------------------
    Scène d'appareils
    --------------------------------------------------------------------------
-   La hero met en scène deux supports : un iPhone qui montre Flyxy, puis, au
-   défilement, un ordinateur portable qui montre Root Academy. Le mobile et le
-   web, les deux faces du métier, dans l'ordre où on les découvre.
+   La hero met en scène deux supports qui se relaient en continu : un iPhone
+   qui montre Flyxy, un ordinateur portable qui montre Root Academy. Le mobile
+   et le web, les deux faces du métier.
 
-   Les deux appareils occupent la même case de grille et se relaient par
-   translation et opacité. La bascule est pilotée par une variable CSS,
-   --scene, que le composant met à jour au défilement : 0 montre le
-   téléphone, 1 montre l'ordinateur.
+   Les deux appareils occupent la même case de grille et se croisent par
+   translation et opacité : celui qui part monte et s'efface, celui qui vient
+   remonte du bas. La variable --scene, posée par le composant, vaut 0 pour le
+   téléphone et 1 pour l'ordinateur — la transition CSS fait tout le reste,
+   dans les deux sens.
 */
 
 .scene {
@@ -385,24 +386,24 @@ body {
   grid-area: 1 / 1;
 }
 
-/* Le téléphone monte et s'efface à mesure que --scene approche de 1. */
+/* Celui qui s'en va monte, rétrécit légèrement et s'efface. */
 .scene-phone {
   justify-self: center;
-  transform: translateY(calc(var(--scene) * -8%)) scale(calc(1 - var(--scene) * 0.12));
-  opacity: calc(1 - var(--scene) * 1.6);
+  transform: translateY(calc(var(--scene) * -14%)) scale(calc(1 - var(--scene) * 0.12));
+  opacity: calc(1 - var(--scene) * 1.8);
   transition:
     transform 0.9s cubic-bezier(0.4, 0, 0.2, 1),
-    opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* L'ordinateur arrive du bas et prend sa place. */
+/* Celui qui arrive remonte du bas et reprend sa taille. */
 .scene-laptop {
   align-self: center;
-  transform: translateY(calc((1 - var(--scene)) * 12%)) scale(calc(0.92 + var(--scene) * 0.08));
-  opacity: calc(var(--scene) * 1.6 - 0.3);
+  transform: translateY(calc((1 - var(--scene)) * 14%)) scale(calc(0.9 + var(--scene) * 0.1));
+  opacity: calc(var(--scene) * 1.8 - 0.4);
   transition:
     transform 0.9s cubic-bezier(0.4, 0, 0.2, 1),
-    opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
