@@ -3,7 +3,8 @@ import TexteRevele from "@/components/TexteRevele";
 import { profil } from "@/content";
 
 /**
- * Page d'accueil — pour l'instant réduite à la hero.
+ * Page d'accueil — pour l'instant réduite à la hero et aux deux blocs de
+ * texte.
  *
  * Le texte est traité en éditorial : un titre-déclaration qui occupe la
  * largeur de sa colonne, un sous-titre en appui, rien d'autre. La scène

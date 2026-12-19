@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { Link } from 'react-router-dom'
 
 import { profil } from '@/content'
 
@@ -41,7 +41,7 @@ export default function Footer() {
           <div>
             <p className="tag">Parcourir</p>
             <Link
-              href="/styleguide"
+              to="/styleguide"
               className="mt-2 block text-sm text-prose transition-colors hover:text-accent"
             >
               Système de design

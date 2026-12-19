@@ -1,11 +1,3 @@
-import type { Metadata } from 'next'
-
-export const metadata: Metadata = {
-  title: 'Système de design',
-  description:
-    'Les fondations visuelles du portfolio : attributs, couleurs, typographie, composants.',
-}
-
 /** Les trois mots qui arbitrent tous les choix du système. */
 const ATTRIBUTS = [
   {
@@ -46,7 +38,7 @@ const TITRES = [
   { classe: 't4', role: 'Titre de carte', taille: '19 px' },
 ]
 
-export default function PageStyleguide() {
+export default function Styleguide() {
   return (
     <div className="mx-auto max-w-[1200px] px-6 py-16">
       <header className="max-w-3xl">

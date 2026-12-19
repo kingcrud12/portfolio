@@ -46,9 +46,9 @@
      Sans pour le texte courant, dessiné pour l'écran. JetBrains Mono pour
      tout ce qui est donnée : dates, chiffres, technologies, étiquettes —
      c'est la voix qui parle aux développeurs.                              */
-  --font-display: var(--font-display-src), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-sans-src), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-mono-src), ui-monospace, monospace;
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 
   /* --- Rythme -----------------------------------------------------------
      Une seule unité, 4 px, et des sauts qui doublent. Les sections

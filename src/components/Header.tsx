@@ -1,7 +1,5 @@
-'use client'
-
-import Link from 'next/link'
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 
 import { profil } from '@/content'
 
@@ -36,20 +34,20 @@ export default function Header() {
     >
       <div className="flex h-16 items-center justify-between gap-6 px-6 sm:px-10">
         {/* Extrémité gauche : le nom, seul */}
-        <Link href="/" className="t4 transition-colors hover:text-accent">
+        <Link to="/" className="t4 transition-colors hover:text-accent">
           {profil.prenom} {profil.nom}
         </Link>
 
         {/* Extrémité droite : les trois entrées */}
         <nav className="flex items-center gap-1 sm:gap-2">
           {liens.map((lien) => (
-            <Link
+            <a
               key={lien.href}
               href={lien.href}
               className="tag px-3 py-2 transition-colors hover:text-ink"
             >
               {lien.label}
-            </Link>
+            </a>
           ))}
         </nav>
       </div>

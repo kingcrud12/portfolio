@@ -1,6 +1,3 @@
-'use client'
-
-import Image from 'next/image'
 import { useEffect, useState } from 'react'
 
 /**
@@ -60,12 +57,12 @@ export default function SceneAppareils() {
         data-etat={etat(0)}
         aria-hidden={etat(0) !== 'actif'}
       >
-        <Image
+        <img
           src="/images/flyxy-carte.png"
           alt="Flyxy : carte des prochains départs, sur iPhone"
           width={620}
           height={1260}
-          priority
+          fetchPriority="high"
           className="h-auto w-full"
         />
         <p className="tag mt-5 text-center">Flyxy — iOS</p>
@@ -80,12 +77,12 @@ export default function SceneAppareils() {
         <div className="laptop-screen">
           {/* L'écran prend la proportion exacte de la capture : aucun
               recadrage, aucune bande noire. */}
-          <Image
+          <img
             src="/images/root_academy.png"
             alt="Root Academy : catalogue des formations les plus suivies"
             width={3009}
             height={1573}
-            sizes="(max-width: 1024px) 90vw, 640px"
+            loading="lazy"
             className="block h-auto w-full"
           />
         </div>
