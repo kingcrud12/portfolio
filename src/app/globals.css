@@ -548,3 +548,33 @@ body {
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
+
+/* --------------------------------------------------------------------------
+   Apparitions au défilement
+   --------------------------------------------------------------------------
+   Montée courte et fondu, 700 ms, courbe sortante : le contenu se pose au
+   lieu d'apparaître d'un coup. La classe est posée par le composant Reveal.
+   Si la personne demande moins d'animations, la transition est annulée ici
+   aussi, en plus du garde-fou côté script.
+*/
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.6, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

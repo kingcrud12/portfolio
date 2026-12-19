@@ -1,6 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
+import Reveal from '@/components/Reveal'
+
 import {
   getCompetences,
   getExperiences,
@@ -143,7 +145,7 @@ export default async function Accueil() {
       {/* Portrait, pleine largeur de la colonne */}
       {profil.photoUrl && (
         <section className="mx-auto max-w-[1100px] px-5">
-          <div className="relative aspect-[16/9] w-full overflow-hidden bg-(--color-surface)">
+          <Reveal className="relative aspect-[16/9] w-full overflow-hidden bg-(--color-surface)">
             <Image
               src={profil.photoUrl}
               alt={nomComplet}
@@ -152,7 +154,7 @@ export default async function Accueil() {
               sizes="(max-width: 1100px) 100vw, 1100px"
               className="object-cover object-[center_22%]"
             />
-          </div>
+          </Reveal>
         </section>
       )}
 
@@ -180,7 +182,8 @@ export default async function Accueil() {
 
         <div className="mt-12">
           {faits.map((r, i) => (
-            <Link key={r.slug} href={`/realisations/${r.slug}`} className="row-link group">
+            <Reveal key={r.slug} delai={i * 70}>
+            <Link href={`/realisations/${r.slug}`} className="row-link group">
               <span className="flex min-w-0 flex-1 items-baseline gap-5 sm:gap-7">
                 <span
                   className="mt-1 h-3 w-3 shrink-0"
@@ -200,6 +203,7 @@ export default async function Accueil() {
                 →
               </span>
             </Link>
+            </Reveal>
           ))}
           <div className="border-t border-(--color-border)" />
         </div>
@@ -225,7 +229,7 @@ export default async function Accueil() {
             className="case mt-24"
             style={{ ['--case' as string]: couleur }}
           >
-            <div className="mx-auto max-w-[1100px] px-5 py-20 text-center">
+            <Reveal className="mx-auto max-w-[1100px] px-5 py-20 text-center">
               <p className="display t-over case-over">
                 {propre(r.periode) ?? `Projet ${String(i + 1).padStart(2, '0')}`}
               </p>
@@ -258,7 +262,7 @@ export default async function Accueil() {
               >
                 Lire l’étude de cas
               </Link>
-            </div>
+            </Reveal>
           </section>
         )
       })}
@@ -273,7 +277,7 @@ export default async function Accueil() {
           </h2>
         </div>
 
-        <div className="mt-14 grid gap-x-14 gap-y-10 md:grid-cols-2">
+        <Reveal className="mt-14 grid gap-x-14 gap-y-10 md:grid-cols-2">
           {[
             { titre: 'Techniques', couleur: 'var(--color-tech)', liste: techniques },
             { titre: 'Humaines', couleur: 'var(--color-human)', liste: humaines },
@@ -310,7 +314,7 @@ export default async function Accueil() {
               </ul>
             </div>
           ))}
-        </div>
+        </Reveal>
 
         <div className="mt-10 text-center">
           <Link href="/competences" className="btn btn-line">
@@ -338,7 +342,7 @@ export default async function Accueil() {
       {/* ================================================================ */}
       {/* Appel */}
       <section className="mt-28 bg-(--color-text) text-(--color-bg)">
-        <div className="mx-auto max-w-[1100px] px-5 py-24 text-center">
+        <Reveal className="mx-auto max-w-[1100px] px-5 py-24 text-center">
           <p className="eyebrow text-(--color-bg)/60">Disponible</p>
           <p className="display t-case mt-5">Parlons de votre projet</p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
@@ -357,7 +361,7 @@ export default async function Accueil() {
               Toutes mes coordonnées
             </Link>
           </div>
-        </div>
+        </Reveal>
       </section>
     </>
   )

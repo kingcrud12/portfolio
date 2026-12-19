@@ -32,6 +32,17 @@ export default function Header({ profil, competences, realisations }: Props) {
   const pathname = usePathname()
   const [menuOuvert, setMenuOuvert] = useState(false)
   const [sousMenu, setSousMenu] = useState<string | null>(null)
+  const [defile, setDefile] = useState(false)
+
+  // La barre se resserre et prend une ombre dès les premiers pixels de
+  // défilement : en haut de page elle se fond dans le fond, ensuite elle se
+  // détache du contenu qui passe dessous.
+  useEffect(() => {
+    const surDefilement = () => setDefile(window.scrollY > 8)
+    surDefilement()
+    window.addEventListener('scroll', surDefilement, { passive: true })
+    return () => window.removeEventListener('scroll', surDefilement)
+  }, [])
 
   // Referme le menu mobile à chaque navigation.
   useEffect(() => {
@@ -45,8 +56,18 @@ export default function Header({ profil, competences, realisations }: Props) {
   const initiales = `${profil.prenom?.[0] ?? ''}${profil.nom?.[0] ?? ''}`
 
   return (
-    <header className="fixed top-0 right-0 left-0 z-50 border-b border-(--color-border) bg-(--color-header) backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
+    <header
+      className={`fixed top-0 right-0 left-0 z-50 bg-(--color-header) backdrop-blur-md transition-[box-shadow,border-color] duration-300 ${
+        defile
+          ? 'border-b border-(--color-border) shadow-[0_1px_20px_rgba(0,0,0,0.06)]'
+          : 'border-b border-transparent'
+      }`}
+    >
+      <div
+        className={`mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 transition-[padding] duration-300 ${
+          defile ? 'py-2' : 'py-3'
+        }`}
+      >
         {/* Identité : visible sur toutes les pages */}
         <Link href="/" className="group flex items-center gap-3">
           {profil.photoUrl ? (
