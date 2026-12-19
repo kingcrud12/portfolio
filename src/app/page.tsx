@@ -1,6 +1,6 @@
-import SceneAppareils from '@/components/SceneAppareils'
-import TexteRevele from '@/components/TexteRevele'
-import { profil } from '@/content'
+import SceneAppareils from "@/components/SceneAppareils";
+import TexteRevele from "@/components/TexteRevele";
+import { profil } from "@/content";
 
 /**
  * Page d'accueil — pour l'instant réduite à la hero.
@@ -13,42 +13,54 @@ export default function Accueil() {
   return (
     <>
       <section className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-[1400px] flex-col justify-center px-6 py-16 sm:px-10">
-      <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
-        {/* Texte */}
-        <div>
-          <p className="tag">{profil.ville ? `Portfolio — ${profil.ville}` : 'Portfolio'}</p>
+        <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+          {/* Texte */}
+          <div>
+            <p className="tag">
+              {profil.ville ? `Portfolio — ${profil.ville}` : "Portfolio"}
+            </p>
 
-          <h1 className="t1 mt-8">
-            Développeur web et mobile
-            <br className="hidden sm:block" /> basé à Paris
-          </h1>
+            <h1 className="t1 mt-8">
+              Développeur web et mobile
+              <br className="hidden sm:block" /> basé à Paris
+            </h1>
 
-          <p className="lede mt-8 max-w-xl text-balance">
-            Je gère des projets du recueil du besoin au déploiement.
-          </p>
+            <p className="lede mt-8 max-w-xl text-balance">
+              Auteur de plusieurs applications dans les stores et de plusieurs
+              web apps.
+            </p>
+          </div>
+
+          {/* Appareils */}
+          <SceneAppareils />
         </div>
-
-        {/* Appareils */}
-        <SceneAppareils />
-      </div>
       </section>
 
       {/* ================================================================ */}
-      {/* Déclaration traversée au défilement : les mots s'allument un à un. */}
+      {/* Déclaration et paragraphe d'appui : une seule vue traversée, les
+          mots du second prennent le relais de ceux du premier — aucun écran
+          vide ne s'intercale entre les deux. */}
       <TexteRevele
         id="a-propos"
-        texte="Je transforme un besoin en produit qui tourne. Du premier atelier jusqu’au déploiement, sans rupture ni intermédiaire. Du logiciel livré, testé, maintenu."
-        className="t-declaration"
+        hauteur="h-[230vh]"
+        blocs={[
+          {
+            texte:
+              'Je transforme un besoin en produit qui tourne. Du premier atelier jusqu\u2019au déploiement, sans rupture ni intermédiaire. Du logiciel livré, testé, maintenu.',
+            className: 't-declaration',
+            largeur: 'max-w-5xl',
+          },
+          {
+            texte:
+              'Des applications publiées sur l\u2019App Store et Google Play, des plateformes web en production : le mobile, le web et l\u2019automatisation des tests sont trois métiers que je pratique ensemble, et c\u2019est ce qui me permet de livrer vite sans livrer fragile.',
+            className: 't-appui',
+            largeur: 'max-w-3xl',
+            aligne: 'droite',
+            espace: 'mt-12 sm:mt-16',
+          },
+        ]}
       />
 
-      {/* Paragraphe d'appui, décalé à droite et deux fois plus petit. */}
-      <TexteRevele
-        texte="Le web, le mobile et l’automatisation des tests sont trois métiers que je pratique ensemble : c’est ce qui me permet de livrer vite sans livrer fragile."
-        className="t-appui"
-        hauteur="h-[140vh]"
-        aligne="droite"
-        largeur="max-w-2xl"
-      />
     </>
-  )
+  );
 }
