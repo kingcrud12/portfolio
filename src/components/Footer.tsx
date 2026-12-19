@@ -1,88 +1,55 @@
 import Link from 'next/link'
 
-import type { Profil } from '@/sanity/types'
+import { profil } from '@/content'
 
 /**
- * Pied de page : les coordonnées sont rappelées sur chaque page, l'espace
- * contact restant accessible aussi bien par le menu que par le bas de page.
- * Le nom y est repris en grand, comme une signature de fin de document.
+ * Pied de page : la dernière occasion d'être joignable. Le nom en grand, les
+ * coordonnées réelles, rien de décoratif.
  */
-export default function Footer({ profil }: { profil: Profil }) {
-  const nomComplet = `${profil.prenom} ${profil.nom}`
-
-  const coordonnees = [
-    profil.email && { label: profil.email, href: `mailto:${profil.email}`, externe: false },
-    profil.telephone && {
-      label: profil.telephone,
-      href: `tel:${profil.telephone.replace(/\s/g, '')}`,
-      externe: false,
-    },
-    profil.linkedin && { label: 'LinkedIn', href: profil.linkedin, externe: true },
-    profil.github && { label: 'GitHub', href: profil.github, externe: true },
-  ].filter(Boolean) as { label: string; href: string; externe: boolean }[]
-
-  const navigation = [
-    { href: '/presentation', label: 'Présentation' },
-    { href: '/competences', label: 'Compétences' },
-    { href: '/realisations', label: 'Réalisations' },
-    { href: '/parcours', label: 'Parcours' },
-    { href: '/contact', label: 'Contact' },
-  ]
+export default function Footer() {
+  const annee = new Date().getFullYear()
 
   return (
-    <footer className="mt-28 border-t border-(--color-border)">
-      <div className="mx-auto max-w-6xl px-5">
-        <p className="display display-lg py-12">{nomComplet}</p>
+    <footer className="mt-(--spacing-section) border-t border-line">
+      <div className="mx-auto max-w-[1200px] px-6 py-16">
+        <p className="t2">
+          {profil.prenom} {profil.nom}
+        </p>
 
-        <div className="grid gap-10 border-t border-(--color-border) py-12 sm:grid-cols-3">
+        <div className="mt-10 grid gap-8 border-t border-line pt-8 sm:grid-cols-3">
           <div>
-            <p className="eyebrow">Qui</p>
-            <p className="mt-4 text-sm text-(--color-text)">{profil.titre}</p>
-            {profil.ville && (
-              <p className="text-sm text-(--color-muted)">{profil.ville}</p>
+            <p className="tag">Métier</p>
+            <p className="mt-2 text-sm text-prose">{profil.titre}</p>
+            {profil.ville && <p className="text-sm text-mute">{profil.ville}</p>}
+          </div>
+
+          <div>
+            <p className="tag">Me joindre</p>
+            {profil.email && (
+              <a
+                href={`mailto:${profil.email}`}
+                className="mt-2 block text-sm text-prose transition-colors hover:text-accent"
+              >
+                {profil.email}
+              </a>
+            )}
+            {profil.telephone && (
+              <p className="text-sm text-mute">{profil.telephone}</p>
             )}
           </div>
 
           <div>
-            <p className="eyebrow">Me joindre</p>
-            <ul className="mt-4 space-y-2 text-sm">
-              {coordonnees.map((c) => (
-                <li key={c.href}>
-                  <a
-                    href={c.href}
-                    {...(c.externe ? { target: '_blank', rel: 'noreferrer' } : {})}
-                    className="text-(--color-muted) transition-colors hover:text-(--color-accent)"
-                  >
-                    {c.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <p className="eyebrow">Parcourir</p>
-            <ul className="mt-4 space-y-2 text-sm">
-              {navigation.map((l) => (
-                <li key={l.href}>
-                  <Link
-                    href={l.href}
-                    className="text-(--color-muted) transition-colors hover:text-(--color-accent)"
-                  >
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <p className="tag">Parcourir</p>
+            <Link
+              href="/styleguide"
+              className="mt-2 block text-sm text-prose transition-colors hover:text-accent"
+            >
+              Système de design
+            </Link>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-(--color-border) py-6">
-          <p className="eyebrow">
-            © {new Date().getFullYear()} {nomComplet}
-          </p>
-          <p className="eyebrow">Site conçu et développé par ses soins</p>
-        </div>
+        <p className="tag mt-12">© {annee} — site conçu et développé par ses soins</p>
       </div>
     </footer>
   )

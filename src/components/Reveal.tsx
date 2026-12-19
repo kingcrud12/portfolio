@@ -2,25 +2,19 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
-type Props = {
-  children: ReactNode
-  /** Décalage en millisecondes, pour faire monter les éléments l'un après l'autre. */
-  delai?: number
-  className?: string
-}
-
 /**
- * Apparition au défilement.
- *
- * L'élément démarre légèrement plus bas et transparent, puis se pose dès qu'il
- * entre dans le champ. L'observation s'arrête à la première apparition : une
- * section déjà vue ne rejoue pas son animation quand on remonte.
- *
- * Deux garde-fous : si le navigateur ne connaît pas IntersectionObserver, ou si
- * la personne a demandé moins d'animations dans son système, le contenu est
- * affiché tel quel, sans transition.
+ * Apparition au défilement : l'élément monte de 20 px en se dévoilant dès
+ * qu'il entre dans le champ, une seule fois. Ce qui est déjà visible au
+ * chargement s'affiche sans animation, et le réglage système « moins
+ * d'animations » la désactive entièrement.
  */
-export default function Reveal({ children, delai = 0, className = '' }: Props) {
+export default function Reveal({
+  children,
+  className = '',
+}: {
+  children: ReactNode
+  className?: string
+}) {
   const ref = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)
 
@@ -28,15 +22,12 @@ export default function Reveal({ children, delai = 0, className = '' }: Props) {
     const noeud = ref.current
     if (!noeud) return
 
-    const moinsDAnimations = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (moinsDAnimations || typeof IntersectionObserver === 'undefined') {
+    const sobre = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (sobre || typeof IntersectionObserver === 'undefined') {
       setVisible(true)
       return
     }
 
-    // Déjà à l'écran au montage : on affiche sans attendre l'observateur, dont
-    // le premier rappel peut arriver une image trop tard — le temps d'un
-    // clignotement visible sur une grande fenêtre.
     if (noeud.getBoundingClientRect().top < window.innerHeight) {
       setVisible(true)
       return
@@ -51,8 +42,7 @@ export default function Reveal({ children, delai = 0, className = '' }: Props) {
           }
         }
       },
-      // Déclenche un peu avant que l'élément ne soit entièrement à l'écran.
-      { rootMargin: '0px 0px -12% 0px', threshold: 0.05 },
+      { rootMargin: '0px 0px -10% 0px', threshold: 0.05 },
     )
 
     observateur.observe(noeud)
@@ -60,11 +50,7 @@ export default function Reveal({ children, delai = 0, className = '' }: Props) {
   }, [])
 
   return (
-    <div
-      ref={ref}
-      className={`reveal ${visible ? 'is-in' : ''} ${className}`}
-      style={delai ? { transitionDelay: `${delai}ms` } : undefined}
-    >
+    <div ref={ref} className={`reveal ${visible ? 'is-in' : ''} ${className}`}>
       {children}
     </div>
   )

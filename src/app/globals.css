@@ -1,104 +1,111 @@
 @import 'tailwindcss';
 
-/*
- * Système visuel — direction éditoriale.
- *
- * Trois principes, tenus partout :
- *  1. Le texte est l'image. Pas de photo de projet dans le CMS aujourd'hui :
- *     ce sont les titres, très grands et très larges, qui portent la page.
- *  2. Une seule couleur d'accent, le bleu électrique, posée sur les liens et
- *     les actions. Le violet ne sert qu'à distinguer les compétences humaines
- *     des techniques, nulle part ailleurs.
- *  3. Pas d'arrondi, pas d'ombre. Les plans se séparent par un filet d'un
- *     pixel et par le blanc qui les entoure.
- */
+/* ==========================================================================
+   Identité visuelle — fondations
+   ==========================================================================
+   Le portfolio s'adresse à trois lecteurs à la fois : un client qui évalue un
+   prestataire, un recruteur qui évalue un profil, un pair qui évalue du code.
+   Trois attributs tranchent les arbitrages quand ils se contredisent :
+
+     DIRECT     — une affirmation par écran, jamais deux.
+     DOCUMENTÉ  — chaque affirmation traîne sa preuve : un chiffre, une
+                  capture, un lien. Rien n'est posé sans appui.
+     ARTISANAL  — papier chaud, encre dense, un vermillon qui ne sert qu'aux
+                  points d'entrée. L'opposé du dégradé bleu générique.
+
+   Tout ce qui suit découle de ces trois mots. La page /styleguide les rend
+   visibles et sert de référence unique quand un composant nouveau apparaît.
+   ========================================================================== */
 
 @theme {
-  --color-bg: #ffffff;
-  --color-surface: #f6f6f4;
-  --color-surface-2: #ececea;
-  --color-border: #e3e3df;
-  --color-text: #0b0b0c;
-  --color-muted: #6b6b70;
-  --color-prose: #2a2a2e;
-  --color-accent: #0044ff;
-  --color-accent-strong: #0430aa;
-  --color-violet: #2f0681;
-  --color-tech: #0044ff;
-  --color-human: #2f0681;
-  --color-header: rgba(255, 255, 255, 0.82);
-  --color-grid: rgba(11, 11, 12, 0.07);
+  /* --- Couleurs ---------------------------------------------------------
+     Le papier n'est pas blanc : #FBFAF7 réchauffe la page et fait exister
+     les captures d'écran, qui sont presque toutes sur fond clair. L'encre
+     n'est pas noire non plus, #121212 fatigue moins en lecture longue.      */
+  --color-paper: #fbfaf7;
+  --color-surface: #f2f0ea;
+  --color-surface-2: #e8e5dc;
+  --color-line: #ddd9cf;
+  --color-ink: #121212;
+  --color-prose: #35332e;
+  --color-mute: #6d6a62;
 
-  --font-display: var(--font-display-src), 'Archivo', ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-sans-ui), 'Montserrat', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-serif-ui), 'Merriweather', ui-serif, Georgia, serif;
+  /* Vermillon : les points d'entrée, rien d'autre. Un accent qui sert
+     partout ne signale plus rien.                                          */
+  --color-accent: #d8431f;
+  --color-accent-deep: #a92f13;
+
+  /* Vert bouteille : le versant humain du profil, face au versant
+     technique. Deux familles de compétences, deux couleurs, jamais mêlées. */
+  --color-human: #1f5e54;
+
+  /* --- Typographie ------------------------------------------------------
+     Trois voix. Bricolage Grotesque pour les titres : un grotesque à large
+     chasse, un peu irrégulier, qui a du caractère sans crier. Instrument
+     Sans pour le texte courant, dessiné pour l'écran. JetBrains Mono pour
+     tout ce qui est donnée : dates, chiffres, technologies, étiquettes —
+     c'est la voix qui parle aux développeurs.                              */
+  --font-display: var(--font-display-src), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-sans-src), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-src), ui-monospace, monospace;
+
+  /* --- Rythme -----------------------------------------------------------
+     Une seule unité, 4 px, et des sauts qui doublent. Les sections
+     respirent à 96 px sur grand écran, 56 px sur téléphone.                */
+  --spacing-section: 6rem;
+  --spacing-gutter: 1.5rem;
+
+  /* --- Trait ------------------------------------------------------------
+     Aucun rayon, aucune ombre portée. La séparation se fait au filet.      */
+  --radius-none: 0px;
 }
 
-/*
- * Thème sombre. Même système, encre inversée : le blanc devient le noir du
- * papier et l'accent s'éclaircit pour tenir le contraste sur fond sombre.
- * Deux sélecteurs, dans cet ordre : le choix explicite posé sur
- * <html data-theme>, puis la préférence système quand aucun choix n'existe.
- */
-:root[data-theme='dark'] {
-  --color-bg: #0b0b0c;
-  --color-surface: #141416;
-  --color-surface-2: #1d1d20;
-  --color-border: rgba(244, 244, 242, 0.14);
-  --color-text: #f4f4f2;
-  --color-muted: #9b9ba1;
-  --color-prose: #d2d2d6;
-  --color-accent: #5d84ff;
-  --color-accent-strong: #8aa6ff;
-  --color-violet: #a78bfa;
-  --color-tech: #5d84ff;
-  --color-human: #a78bfa;
-  --color-header: rgba(11, 11, 12, 0.82);
-  --color-grid: rgba(244, 244, 242, 0.08);
-  color-scheme: dark;
+/* --------------------------------------------------------------------------
+   Thème sombre
+   --------------------------------------------------------------------------
+   Même identité, pas une autre : le papier devient encre, le vermillon
+   s'éclaircit pour tenir le contraste sur fond sombre (AA sur du texte).
+*/
+[data-theme='dark'] {
+  --color-paper: #101010;
+  --color-surface: #191918;
+  --color-surface-2: #232321;
+  --color-line: #32312e;
+  --color-ink: #f3f1ec;
+  --color-prose: #c9c6bd;
+  --color-mute: #8e8b82;
+  --color-accent: #ff6a41;
+  --color-accent-deep: #ff8a68;
+  --color-human: #4fb3a1;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --color-bg: #0b0b0c;
-    --color-surface: #141416;
-    --color-surface-2: #1d1d20;
-    --color-border: rgba(244, 244, 242, 0.14);
-    --color-text: #f4f4f2;
-    --color-muted: #9b9ba1;
-    --color-prose: #d2d2d6;
-    --color-accent: #5d84ff;
-    --color-accent-strong: #8aa6ff;
-    --color-violet: #a78bfa;
-    --color-tech: #5d84ff;
-    --color-human: #a78bfa;
-    --color-header: rgba(11, 11, 12, 0.82);
-    --color-grid: rgba(244, 244, 242, 0.08);
-    color-scheme: dark;
+  :root:not([data-theme='light']) {
+    --color-paper: #101010;
+    --color-surface: #191918;
+    --color-surface-2: #232321;
+    --color-line: #32312e;
+    --color-ink: #f3f1ec;
+    --color-prose: #c9c6bd;
+    --color-mute: #8e8b82;
+    --color-accent: #ff6a41;
+    --color-accent-deep: #ff8a68;
+    --color-human: #4fb3a1;
   }
 }
 
-:root[data-theme='light'] {
-  color-scheme: light;
-}
-
+/* --------------------------------------------------------------------------
+   Base
+*/
 html {
-  color-scheme: light dark;
   scroll-behavior: smooth;
-  /* Compense l'en-tête fixe lors des ancres internes. */
-  scroll-padding-top: 6rem;
 }
 
 body {
-  background-color: var(--color-bg);
-  color: var(--color-text);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
   font-family: var(--font-sans);
-  font-size: 1rem;
-  line-height: 1.75;
   -webkit-font-smoothing: antialiased;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
 }
 
 ::selection {
@@ -106,464 +113,239 @@ body {
   color: #ffffff;
 }
 
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
 /* --------------------------------------------------------------------------
-   Titres
+   Échelle de titres
    --------------------------------------------------------------------------
-   L'échelle est relevée telle quelle sur la direction artistique de référence
-   (jonnyczar.com) : corps, graisses, interlignes et points de rupture sont
-   repris à l'identique. Seule la fonte change — GT America Extended est sous
-   licence commerciale Grilli Type et ne peut pas être servie depuis ce site ;
-   Archivo, libre, offre le même grotesque et surtout le même axe de chasse,
-   qui est ce qui fait l'allure de ces titres.
-
-       rôle                 bureau   ≤991px  ≤767px  ≤479px
-       titre d'accueil      80       72      58      39
-       titre d'impact       50       44      36      30
-       titre d'étude de cas 46       40      34      28
-       surtitre d'étude     32       28      24      22
-       ligne de liste       24       22      20      19
+   Cinq degrés, pas davantage. Chacun se contracte avec la fenêtre par clamp,
+   ce qui évite d'empiler les points de rupture : une seule déclaration tient
+   du téléphone au grand écran.
 */
-
-.display {
+.t1 {
   font-family: var(--font-display);
   font-weight: 700;
-  font-stretch: 125%;
-  line-height: 1.12;
-  letter-spacing: -0.015em;
+  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
-.t-hero {
-  font-size: 80px;
+.t2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
-.t-impact {
-  font-size: 50px;
-}
-
-.t-case {
-  font-size: 46px;
-}
-
-.t-over {
-  font-size: 32px;
-}
-
-.t-row {
-  font-size: 24px;
-  line-height: 1.3;
-}
-
-@media (max-width: 991px) {
-  .t-hero {
-    font-size: 72px;
-  }
-  .t-impact {
-    font-size: 44px;
-  }
-  .t-case {
-    font-size: 40px;
-  }
-  .t-over {
-    font-size: 28px;
-  }
-  .t-row {
-    font-size: 22px;
-  }
-}
-
-@media (max-width: 767px) {
-  .t-hero {
-    font-size: 58px;
-  }
-  .t-impact {
-    font-size: 36px;
-  }
-  .t-case {
-    font-size: 34px;
-  }
-  .t-over {
-    font-size: 24px;
-  }
-  .t-row {
-    font-size: 20px;
-  }
-}
-
-@media (max-width: 479px) {
-  .t-hero {
-    font-size: 39px;
-  }
-  .t-impact {
-    font-size: 30px;
-  }
-  .t-case {
-    font-size: 28px;
-  }
-  .t-over {
-    font-size: 22px;
-  }
-  .t-row {
-    font-size: 19px;
-  }
-}
-
-/* Ligne d'appui sous le titre d'accueil : Montserrat, demi-gras, 28 px. */
-.t-support {
-  font-family: var(--font-sans);
-  font-size: 28px;
-  font-weight: 500;
-  line-height: 1.3;
-}
-
-@media (max-width: 767px) {
-  .t-support {
-    font-size: 22px;
-  }
-}
-
-@media (max-width: 479px) {
-  .t-support {
-    font-size: 18px;
-  }
-}
-
-/* Paragraphe de corps des blocs : 18 px, interligne 160 %. */
-.t-big {
-  font-size: 18px;
-  line-height: 1.6;
-  color: var(--color-prose);
-}
-
-.t-small {
-  font-size: 14px;
-  line-height: 1.43;
-}
-
-/* Anciennes classes, conservées pour les pages intérieures. */
-.display-xl {
-  font-size: clamp(2.5rem, 7.5vw, 5rem);
-}
-
-.display-lg {
-  font-size: clamp(2rem, 5vw, 2.875rem);
-}
-
-.display-md {
-  font-size: clamp(1.5rem, 3vw, 1.5rem);
-  line-height: 1.3;
-}
-
-.display-sm {
+.t3 {
   font-family: var(--font-display);
   font-weight: 600;
-  font-stretch: 110%;
-  letter-spacing: -0.015em;
-  line-height: 1.2;
-  font-size: 1.0625rem;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
 }
 
-/* Surtitre : la petite ligne en capitales qui annonce une section. */
-.eyebrow {
-  font-family: var(--font-sans);
-  font-size: 0.6875rem;
+.t4 {
+  font-family: var(--font-display);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.22em;
-  color: var(--color-muted);
+  font-size: 1.1875rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
+/* Étiquette : la voix « donnée ». Mono, petite, espacée, jamais en gras. */
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-mute);
+}
+
+/* Chapeau de section : le texte d'appui sous un titre. */
 .lede {
-  font-size: 1.125rem;
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
   line-height: 1.6;
   color: var(--color-prose);
   text-wrap: pretty;
 }
 
-.quote {
-  font-family: var(--font-serif);
-  font-weight: 300;
-  font-style: italic;
-  line-height: 1.6;
-}
-
 /* --------------------------------------------------------------------------
-   Actions
+   Boutons
    --------------------------------------------------------------------------
-   Un seul gabarit : rectangle franc, capitales espacées, pas de rayon. Trois
-   intensités, de la plus engageante à la plus discrète.
+   Rectangle franc, aucun rayon, aucune ombre. Le plein est vermillon et ne
+   s'emploie qu'une fois par écran : c'est le point d'entrée.
 */
-
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.625rem;
-  /* Métriques relevées sur la référence : 12 px de corps, interligne 20 px,
-     12/25 px de marge intérieure, chasse de 2 px, aucun rayon, fondu 0,4 s. */
-  padding: 12px 25px;
+  gap: 0.5rem;
+  padding: 0.8125rem 1.375rem;
   border: 1px solid transparent;
-  border-radius: 0;
-  font-size: 12px;
-  line-height: 20px;
-  font-weight: 600;
-  letter-spacing: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  line-height: 1;
   transition:
-    background-color 0.4s,
-    color 0.4s,
-    border-color 0.4s,
-    opacity 0.4s;
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
-/* Bouton d'ouverture, plus large : 14 px de corps, 16/35 px de marge. */
-.btn-jumbo {
-  padding: 16px 35px;
-  font-size: 14px;
-  line-height: 26px;
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-fill {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.btn-fill:hover {
+  background-color: var(--color-accent-deep);
+  border-color: var(--color-accent-deep);
 }
 
 .btn-ink {
-  background-color: var(--color-text);
-  color: var(--color-bg);
-  border-color: var(--color-text);
+  background-color: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-paper);
 }
 
 .btn-ink:hover {
-  background-color: #32343a;
-  border-color: #32343a;
-  color: #ffffff;
-}
-
-.btn-ink:active {
-  background-color: #43464d;
-  border-color: #43464d;
-}
-
-.btn-accent {
   background-color: var(--color-accent);
-  color: #ffffff;
   border-color: var(--color-accent);
-}
-
-.btn-accent:hover {
-  background-color: var(--color-accent-strong);
-  border-color: var(--color-accent-strong);
+  color: #ffffff;
 }
 
 .btn-line {
-  background-color: transparent;
-  color: var(--color-text);
-  border-color: var(--color-border);
+  border-color: var(--color-line);
+  color: var(--color-ink);
 }
 
 .btn-line:hover {
-  border-color: var(--color-text);
+  border-color: var(--color-ink);
 }
 
-/* Lien de liste : le titre glisse d'un cran et la flèche avance. */
-.row-link {
+/* --------------------------------------------------------------------------
+   Cadre de capture
+   --------------------------------------------------------------------------
+   Les écrans de vos applications sont la preuve ; ils méritent un cadre qui
+   dit de quel support il s'agit. Barre de titre sobre pour le navigateur,
+   encoche pour le téléphone. Le cadre est au filet, jamais à l'ombre.
+*/
+.frame {
+  border: 1px solid var(--color-line);
+  background-color: var(--color-surface);
+  overflow: hidden;
+}
+
+.frame-bar {
   display: flex;
-  align-items: baseline;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--color-line);
+  background-color: var(--color-surface-2);
+}
+
+.frame-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--color-line);
+}
+
+/* Appareil mobile : proportions d'un téléphone, coins légèrement adoucis —
+   la seule exception au rayon nul, parce qu'un téléphone a des coins ronds. */
+.frame-phone {
+  border: 1px solid var(--color-line);
+  border-radius: 1.5rem;
+  padding: 0.5rem;
+  background-color: var(--color-surface-2);
+}
+
+.frame-phone > * {
+  border-radius: 1.125rem;
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Lignes de liste
+   --------------------------------------------------------------------------
+   Une ligne par élément, séparée au filet. Au survol le contenu avance d'un
+   cran et la flèche le suit : le mouvement signale la cible, pas une
+   décoration.
+*/
+.row {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  padding: clamp(1.25rem, 2.5vw, 2rem) 0;
-  border-top: 1px solid var(--color-border);
-  transition: color 0.25s ease;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--color-line);
+  transition: border-color 0.2s ease;
 }
 
-.row-link:hover {
-  color: var(--color-accent);
+.row:hover {
+  border-color: var(--color-ink);
 }
 
-.row-link .row-arrow {
-  transition: transform 0.25s ease;
+.row-move {
+  transition: transform 0.25s cubic-bezier(0.2, 0.6, 0.2, 1);
 }
 
-.row-link:hover .row-arrow {
-  transform: translateX(0.5rem);
+.row:hover .row-move {
+  transform: translateX(6px);
 }
 
-/* Plan de contenu : filet d'un pixel, aucun rayon, aucune ombre. */
-.panel {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-}
-
-.panel-hover {
+.row-arrow {
+  color: var(--color-mute);
   transition:
-    border-color 0.25s ease,
-    background-color 0.25s ease;
+    transform 0.25s cubic-bezier(0.2, 0.6, 0.2, 1),
+    color 0.2s ease;
 }
 
-.panel-hover:hover {
-  border-color: var(--color-text);
+.row:hover .row-arrow {
+  color: var(--color-accent);
+  transform: translateX(6px);
 }
 
-/* Fond technique discret, conservé pour les vignettes sans visuel. */
-.grid-bg {
+/* --------------------------------------------------------------------------
+   Grille de fond
+   --------------------------------------------------------------------------
+   Un quadrillage très pâle, posé derrière les sections techniques. Il
+   rappelle le papier millimétré et donne une texture au fond sans image.
+*/
+.grid-paper {
   background-image:
-    linear-gradient(to right, var(--color-grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-grid) 1px, transparent 1px);
+    linear-gradient(to right, var(--color-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
   background-size: 48px 48px;
+  opacity: 0.4;
 }
 
 /* --------------------------------------------------------------------------
-   Articles issus du CMS
-*/
-
-.prose-portfolio {
-  color: var(--color-prose);
-  line-height: 1.8;
-}
-
-.prose-portfolio p {
-  margin-bottom: 1.375rem;
-  text-wrap: pretty;
-}
-
-.prose-portfolio h3 {
-  font-family: var(--font-display);
-  font-stretch: 110%;
-  font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--color-text);
-  margin-top: 2.5rem;
-  margin-bottom: 0.75rem;
-}
-
-.prose-portfolio h4 {
-  font-weight: 600;
-  color: var(--color-text);
-  margin-top: 1.75rem;
-  margin-bottom: 0.5rem;
-}
-
-.prose-portfolio strong {
-  color: var(--color-text);
-  font-weight: 600;
-}
-
-.prose-portfolio ul,
-.prose-portfolio ol {
-  margin-bottom: 1.375rem;
-  padding-left: 1.25rem;
-}
-
-.prose-portfolio ul {
-  list-style-type: square;
-}
-
-.prose-portfolio ol {
-  list-style-type: decimal;
-}
-
-.prose-portfolio li {
-  margin-bottom: 0.5rem;
-}
-
-.prose-portfolio blockquote {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 300;
-  font-size: 1.125rem;
-  line-height: 1.6;
-  color: var(--color-text);
-  border-left: 2px solid var(--color-accent);
-  padding-left: 1.25rem;
-  margin: 2rem 0;
-}
-
-.prose-portfolio a {
-  color: var(--color-accent);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.prose-portfolio code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.875em;
-  background-color: var(--color-surface-2);
-  padding: 0.125rem 0.375rem;
-  color: var(--color-text);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   Bande sombre des organisations
-   --------------------------------------------------------------------------
-   Pleine largeur, fond noir, contenu centré : c'est la respiration qui sépare
-   la déclaration d'ouverture des preuves qui suivent.
-*/
-
-.strip-ink {
-  background-color: #000000;
-  color: #ffffff;
-}
-
-.strip-ink a:hover {
-  color: var(--color-accent);
-}
-
-/* --------------------------------------------------------------------------
-   Blocs d'étude de cas
-   --------------------------------------------------------------------------
-   Chaque projet reçoit sa couleur, posée en variable --case sur le bloc : le
-   surtitre, le filet et les chiffres s'y accordent sans qu'aucune règle ne
-   connaisse la liste des projets.
-*/
-
-.case {
-  --case: var(--color-accent);
-  background-color: var(--color-surface);
-}
-
-.case-over {
-  color: var(--case);
-}
-
-.case-stat {
-  border: 1px solid var(--color-border);
-  background-color: var(--color-bg);
-}
-
-.case-stat-value {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-stretch: 110%;
-  font-size: 1.75rem;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-}
-
-/* --------------------------------------------------------------------------
-   Apparitions au défilement
-   --------------------------------------------------------------------------
-   Montée courte et fondu, 700 ms, courbe sortante : le contenu se pose au
-   lieu d'apparaître d'un coup. La classe est posée par le composant Reveal.
-   Si la personne demande moins d'animations, la transition est annulée ici
-   aussi, en plus du garde-fou côté script.
+   Apparition au défilement
 */
 
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(20px);
   transition:
-    opacity 0.7s cubic-bezier(0.2, 0.6, 0.2, 1),
-    transform 0.7s cubic-bezier(0.2, 0.6, 0.2, 1);
+    opacity 0.6s cubic-bezier(0.2, 0.6, 0.2, 1),
+    transform 0.6s cubic-bezier(0.2, 0.6, 0.2, 1);
 }
 
 .reveal.is-in {

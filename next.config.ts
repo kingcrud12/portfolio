@@ -1,12 +1,10 @@
 import type { NextConfig } from 'next'
 
-const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [
-      // Images servies par le CDN Sanity.
-      { protocol: 'https', hostname: 'cdn.sanity.io' },
-    ],
-  },
-}
+/**
+ * Aucune image distante : les captures et le portrait vivent dans /public,
+ * avec le reste du contenu. Le site n'a donc aucune dépendance réseau à la
+ * compilation comme à l'exécution.
+ */
+const nextConfig: NextConfig = {}
 
 export default nextConfig
