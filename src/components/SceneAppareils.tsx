@@ -6,9 +6,12 @@ import { useEffect, useState } from 'react'
 /**
  * Scène de la hero.
  *
- * Trois vues se relaient en continu : l'iPhone qui montre Flyxy, l'ordinateur
- * qui montre Root Academy, et le portrait détouré. Les deux premières disent
- * ce que je livre, la troisième dit qui le livre.
+ * Deux vues se relaient en continu : l'iPhone qui montre Flyxy, l'ordinateur
+ * qui montre Root Academy. Le mobile et le web, les deux faces du métier.
+ *
+ * Le portrait détouré est prêt dans /public/images/yann-decoupe.png : il
+ * suffira d'ajouter une troisième vue et de passer le modulo à 3 pour le
+ * remettre dans la rotation.
  *
  * Chaque vue occupe la même case de grille. Celle qui s'en va monte et
  * s'efface, celle qui arrive remonte du bas : le sens de la transition dépend
@@ -35,7 +38,7 @@ export default function SceneAppareils() {
     const minuteur = setInterval(() => {
       setIndex((i) => {
         setPrecedent(i)
-        return (i + 1) % 3
+        return (i + 1) % 2
       })
     }, DUREE)
 
@@ -90,21 +93,6 @@ export default function SceneAppareils() {
         <p className="tag mt-5 text-center">Root Academy — Web</p>
       </div>
 
-      {/* 3. Portrait détouré — sans cadre : c'est tout l'intérêt du détourage */}
-      <div
-        className="stage-item w-[min(24rem,80vw)] justify-self-center self-center"
-        data-etat={etat(2)}
-        aria-hidden={etat(2) !== 'actif'}
-      >
-        <Image
-          src="/images/yann-decoupe.png"
-          alt="Yann Dipita"
-          width={576}
-          height={512}
-          className="h-auto w-full"
-        />
-        <p className="tag mt-5 text-center">Yann Dipita — Paris</p>
-      </div>
     </div>
   )
 }
