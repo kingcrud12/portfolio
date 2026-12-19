@@ -19,13 +19,14 @@
 
 @theme {
   /* --- Couleurs ---------------------------------------------------------
-     Le papier n'est pas blanc : #FBFAF7 réchauffe la page et fait exister
-     les captures d'écran, qui sont presque toutes sur fond clair. L'encre
-     n'est pas noire non plus, #121212 fatigue moins en lecture longue.      */
-  --color-paper: #fbfaf7;
-  --color-surface: #f2f0ea;
-  --color-surface-2: #e8e5dc;
-  --color-line: #ddd9cf;
+     Le papier est un blanc crème, #FAF7F0 : il réchauffe la page et fait
+     exister les captures d'écran, qui sont presque toutes sur fond clair.
+     L'encre n'est pas noire non plus, #121212 fatigue moins en lecture
+     longue.                                                                 */
+  --color-paper: #faf7f0;
+  --color-surface: #f3efe4;
+  --color-surface-2: #eae4d5;
+  --color-line: #ddd6c4;
   --color-ink: #121212;
   --color-prose: #35332e;
   --color-mute: #6d6a62;
@@ -359,4 +360,85 @@ body {
     transform: none;
     transition: none;
   }
+}
+
+/* --------------------------------------------------------------------------
+   Scène d'appareils
+   --------------------------------------------------------------------------
+   La hero met en scène deux supports : un iPhone qui montre Flyxy, puis, au
+   défilement, un ordinateur portable qui montre Root Academy. Le mobile et le
+   web, les deux faces du métier, dans l'ordre où on les découvre.
+
+   Les deux appareils occupent la même case de grille et se relaient par
+   translation et opacité. La bascule est pilotée par une variable CSS,
+   --scene, que le composant met à jour au défilement : 0 montre le
+   téléphone, 1 montre l'ordinateur.
+*/
+
+.scene {
+  --scene: 0;
+  position: relative;
+  display: grid;
+}
+
+.scene > * {
+  grid-area: 1 / 1;
+}
+
+/* Le téléphone monte et s'efface à mesure que --scene approche de 1. */
+.scene-phone {
+  justify-self: center;
+  transform: translateY(calc(var(--scene) * -8%)) scale(calc(1 - var(--scene) * 0.12));
+  opacity: calc(1 - var(--scene) * 1.6);
+  transition:
+    transform 0.9s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* L'ordinateur arrive du bas et prend sa place. */
+.scene-laptop {
+  align-self: center;
+  transform: translateY(calc((1 - var(--scene)) * 12%)) scale(calc(0.92 + var(--scene) * 0.08));
+  opacity: calc(var(--scene) * 1.6 - 0.3);
+  transition:
+    transform 0.9s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-phone,
+  .scene-laptop {
+    transition: none;
+  }
+}
+
+/* --- Châssis d'ordinateur portable ---------------------------------------
+   Dessiné en CSS plutôt qu'en image : il suit le thème, reste net à toutes
+   les tailles et ne pèse rien. L'écran est au ratio 16/10, le socle évoque
+   la base sans la mimer.                                                   */
+
+.laptop-screen {
+  border: 10px solid var(--color-ink);
+  border-radius: 10px;
+  background-color: var(--color-ink);
+  overflow: hidden;
+}
+
+.laptop-base {
+  height: 12px;
+  border-radius: 0 0 12px 12px;
+  background-color: var(--color-ink);
+  position: relative;
+}
+
+.laptop-base::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 14%;
+  height: 4px;
+  border-radius: 0 0 4px 4px;
+  background-color: var(--color-mute);
+  transform: translateX(-50%);
 }

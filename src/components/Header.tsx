@@ -1,27 +1,24 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
-import ThemeToggle from '@/components/ThemeToggle'
 import { profil } from '@/content'
 
+/**
+ * Barre de navigation.
+ *
+ * Le nom occupe l'extrémité gauche, les trois entrées l'extrémité droite :
+ * rien au centre, la ligne reste lisible d'un coup d'œil. Les ancres
+ * deviendront des routes quand les pages correspondantes existeront.
+ */
 const liens = [
-  { href: '/', label: 'Accueil' },
-  { href: '/styleguide', label: 'Système' },
+  { href: '#competences', label: 'Compétences' },
+  { href: '#a-propos', label: 'À propos' },
+  { href: '#contact', label: 'Contact' },
 ]
 
-/**
- * En-tête fixe.
- *
- * Il tient en une ligne : les initiales à gauche, deux liens et la bascule de
- * thème à droite. En haut de page il se fond dans le fond ; dès le premier
- * pixel de défilement il prend un filet, pour se détacher du contenu qui
- * passe dessous.
- */
 export default function Header() {
-  const pathname = usePathname()
   const [defile, setDefile] = useState(false)
 
   useEffect(() => {
@@ -33,39 +30,27 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 bg-paper/85 backdrop-blur-md transition-colors duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 bg-paper/90 backdrop-blur-md transition-colors duration-300 ${
         defile ? 'border-b border-line' : 'border-b border-transparent'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-6 px-6">
-        <Link href="/" className="group flex items-baseline gap-2">
-          <span className="t4">
-            {profil.prenom} {profil.nom}
-          </span>
-          <span className="tag hidden transition-colors group-hover:text-accent sm:inline">
-            {profil.titre}
-          </span>
+      <div className="flex h-16 items-center justify-between gap-6 px-6 sm:px-10">
+        {/* Extrémité gauche : le nom, seul */}
+        <Link href="/" className="t4 transition-colors hover:text-accent">
+          {profil.prenom} {profil.nom}
         </Link>
 
-        <nav className="flex items-center gap-1">
-          {liens.map((lien) => {
-            const actif =
-              lien.href === '/' ? pathname === '/' : pathname.startsWith(lien.href)
-            return (
-              <Link
-                key={lien.href}
-                href={lien.href}
-                className={`tag px-3 py-2 transition-colors hover:text-ink ${
-                  actif ? 'text-ink' : ''
-                }`}
-              >
-                {lien.label}
-              </Link>
-            )
-          })}
-          <span className="ml-2">
-            <ThemeToggle />
-          </span>
+        {/* Extrémité droite : les trois entrées */}
+        <nav className="flex items-center gap-1 sm:gap-2">
+          {liens.map((lien) => (
+            <Link
+              key={lien.href}
+              href={lien.href}
+              className="tag px-3 py-2 transition-colors hover:text-ink"
+            >
+              {lien.label}
+            </Link>
+          ))}
         </nav>
       </div>
     </header>
