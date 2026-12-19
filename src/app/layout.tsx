@@ -1,14 +1,39 @@
 import './globals.css'
 
 import type { Metadata } from 'next'
-import { Inter, JetBrains_Mono } from 'next/font/google'
+import { Archivo, Merriweather, Montserrat } from 'next/font/google'
 
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
 import { getCompetences, getProfil, getRealisations } from '@/lib/content'
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
-const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains' })
+/*
+ * Trois familles, trois rôles.
+ *
+ * Archivo porte les titres. La référence de direction artistique utilise
+ * GT America Extended, une fonte sous licence commerciale (Grilli Type) qu'on
+ * ne peut ni redistribuer ni servir depuis ce projet : Archivo est la plus
+ * proche parmi les fontes libres — même grotesque américaine, et surtout un
+ * axe de chasse variable (wdth) qui permet la version étendue qui fait toute
+ * l'allure des grands titres. Si la licence GT America est acquise un jour,
+ * seule cette ligne change.
+ *
+ * Montserrat tient le texte courant, Merriweather les citations : le contraste
+ * entre une linéale large et une romane à empattements donne au texte long une
+ * voix distincte de celle des titres.
+ */
+const display = Archivo({
+  subsets: ['latin'],
+  axes: ['wdth'],
+  variable: '--font-display-src',
+})
+const sans = Montserrat({ subsets: ['latin'], variable: '--font-sans-ui' })
+const serif = Merriweather({
+  subsets: ['latin'],
+  weight: ['300', '400'],
+  style: ['normal', 'italic'],
+  variable: '--font-serif-ui',
+})
 
 export async function generateMetadata(): Promise<Metadata> {
   const profil = await getProfil()
@@ -39,7 +64,7 @@ export default async function RootLayout({
     // avant l'hydratation, ce que React signalerait comme une divergence.
     <html
       lang="fr"
-      className={`${inter.variable} ${mono.variable}`}
+      className={`${display.variable} ${sans.variable} ${serif.variable}`}
       suppressHydrationWarning
     >
       <head>

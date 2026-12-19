@@ -26,14 +26,14 @@ export default async function PagePresentation() {
   return (
     <article className="mx-auto max-w-3xl px-5 py-16">
       <header className="border-b border-(--color-border) pb-10">
-        <p className="font-mono text-xs tracking-widest text-(--color-accent) uppercase">
+        <p className="eyebrow">
           Présentation
         </p>
-        <h1 className="mt-4 text-3xl leading-tight font-bold sm:text-4xl">
+        <h1 className="display display-lg mt-5">
           {presentation.titre}
         </h1>
         {presentation.chapeau && (
-          <p className="mt-5 text-lg leading-relaxed text-(--color-muted)">
+          <p className="lede mt-6">
             {presentation.chapeau}
           </p>
         )}
@@ -45,21 +45,21 @@ export default async function PagePresentation() {
               alt={`${profil.prenom} ${profil.nom}`}
               width={56}
               height={56}
-              className="h-14 w-14 rounded-full border border-(--color-border) object-cover"
+              className="h-14 w-14 object-cover grayscale"
             />
           ) : null}
           <div>
             <p className="text-sm font-semibold">
               {profil.prenom} {profil.nom}
             </p>
-            <p className="font-mono text-xs text-(--color-muted)">{profil.titre}</p>
+            <p className="text-xs text-(--color-muted)">{profil.titre}</p>
           </div>
         </div>
       </header>
 
       {/* Sommaire : rend la structure de l'article immédiatement visible */}
-      <nav aria-label="Sommaire" className="mt-10 rounded-lg border border-(--color-border) bg-(--color-surface) p-5">
-        <p className="font-mono text-xs tracking-widest text-(--color-muted) uppercase">
+      <nav aria-label="Sommaire" className="mt-10 panel p-5">
+        <p className="text-xs tracking-widest text-(--color-muted) uppercase">
           Sommaire
         </p>
         <ol className="mt-3 space-y-1.5">
@@ -69,7 +69,7 @@ export default async function PagePresentation() {
                 href={`#${s.id}`}
                 className="text-sm text-(--color-muted) transition-colors hover:text-(--color-accent)"
               >
-                <span className="font-mono text-(--color-accent)">
+                <span className="display-sm text-(--color-accent)">
                   {String(i + 1).padStart(2, '0')}.
                 </span>{' '}
                 {s.titre}
@@ -83,7 +83,7 @@ export default async function PagePresentation() {
         {sections.map((s, i) => (
           <section key={s.id} id={s.id} className="scroll-mt-28">
             <h2 className="mb-4 flex items-baseline gap-3 text-2xl font-bold">
-              <span className="font-mono text-sm text-(--color-accent)">
+              <span className="text-sm text-(--color-accent)">
                 {String(i + 1).padStart(2, '0')}
               </span>
               {s.titre}

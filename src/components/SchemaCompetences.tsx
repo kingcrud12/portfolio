@@ -45,8 +45,8 @@ function Radar({
   const polygone = points.map((p) => `${p.x},${p.y}`).join(' ')
 
   return (
-    <figure className="rounded-lg border border-(--color-border) bg-(--color-surface) p-5">
-      <figcaption className="mb-2 font-mono text-xs tracking-widest uppercase" style={{ color: couleur }}>
+    <figure className="panel p-5">
+      <figcaption className="mb-2 eyebrow" style={{ color: couleur }}>
         {titre}
       </figcaption>
       <svg
@@ -116,7 +116,7 @@ function Radar({
               y={p.yLabel}
               textAnchor={ancrage}
               dominantBaseline="middle"
-              className="font-mono"
+              className="tabular-nums"
               fontSize="9"
               fill="#8b97ab"
             >
@@ -148,8 +148,8 @@ export default function SchemaCompetences({
       </div>
 
       {/* Classement global : la comparaison directe entre toutes les compétences */}
-      <div className="rounded-lg border border-(--color-border) bg-(--color-surface) p-5 sm:p-6">
-        <h3 className="font-mono text-xs tracking-widest text-(--color-accent) uppercase">
+      <div className="panel p-5 sm:p-6">
+        <h3 className="eyebrow">
           Classement comparatif
         </h3>
         <ul className="mt-5 space-y-2.5">
@@ -159,21 +159,21 @@ export default function SchemaCompetences({
                 href={`/competences/${c.slug}`}
                 className="group flex items-center gap-3"
               >
-                <span className="w-5 shrink-0 text-right font-mono text-[11px] text-(--color-muted)">
+                <span className="w-5 shrink-0 text-right text-[11px] tracking-[0.1em] uppercase text-(--color-muted)">
                   {i + 1}
                 </span>
                 <span className="w-44 shrink-0 truncate text-sm transition-colors group-hover:text-(--color-accent) sm:w-56">
                   {c.titre}
                 </span>
                 <span
-                  className="h-2 shrink-0 rounded-full transition-opacity group-hover:opacity-80"
+                  className="h-2 shrink-0 transition-opacity group-hover:opacity-80"
                   style={{
                     width: `${c.niveau * 0.55}%`,
                     backgroundColor:
                       c.domaine === 'technique' ? 'var(--color-tech)' : 'var(--color-human)',
                   }}
                 />
-                <span className="font-mono text-[11px] text-(--color-muted)">
+                <span className="text-[11px] tracking-[0.1em] uppercase text-(--color-muted)">
                   {c.niveau}
                 </span>
               </Link>
@@ -182,11 +182,11 @@ export default function SchemaCompetences({
         </ul>
 
         <div className="mt-6 flex gap-5 border-t border-(--color-border) pt-4">
-          <span className="flex items-center gap-2 font-mono text-[11px] text-(--color-muted)">
-            <span className="h-2 w-6 rounded-full bg-(--color-tech)" /> Technique
+          <span className="flex items-center gap-2 text-[11px] tracking-[0.1em] uppercase text-(--color-muted)">
+            <span className="h-2 w-6 bg-(--color-tech)" /> Technique
           </span>
-          <span className="flex items-center gap-2 font-mono text-[11px] text-(--color-muted)">
-            <span className="h-2 w-6 rounded-full bg-(--color-human)" /> Humaine
+          <span className="flex items-center gap-2 text-[11px] tracking-[0.1em] uppercase text-(--color-muted)">
+            <span className="h-2 w-6 bg-(--color-human)" /> Humaine
           </span>
         </div>
       </div>

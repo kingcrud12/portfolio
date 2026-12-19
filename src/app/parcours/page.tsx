@@ -19,13 +19,13 @@ export default async function PageParcours() {
   return (
     <div className="mx-auto max-w-4xl px-5 py-16">
       <header className="max-w-2xl">
-        <p className="font-mono text-xs tracking-widest text-(--color-accent) uppercase">
+        <p className="eyebrow">
           Parcours
         </p>
-        <h1 className="mt-4 text-3xl font-bold sm:text-4xl">
+        <h1 className="display display-lg mt-5">
           Expériences, formations et certifications
         </h1>
-        <p className="mt-4 leading-relaxed text-(--color-muted)">
+        <p className="lede mt-6">
           Présentées de la plus récente à la plus ancienne. Ouvrez le détail d’une
           étape pour accéder aux missions et aux liens vers les réalisations et
           compétences associées.

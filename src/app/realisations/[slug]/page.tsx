@@ -49,7 +49,7 @@ export default async function PageRealisation({ params }: Props) {
     <div className="mx-auto max-w-6xl px-5 py-16">
       <div className="lg:grid lg:grid-cols-[1fr_240px] lg:gap-12">
         <article className="max-w-3xl">
-          <nav aria-label="Fil d’Ariane" className="font-mono text-xs text-(--color-muted)">
+          <nav aria-label="Fil d’Ariane" className="text-xs text-(--color-muted)">
             <Link href="/realisations" className="hover:text-(--color-accent)">
               Réalisations
             </Link>
@@ -62,7 +62,7 @@ export default async function PageRealisation({ params }: Props) {
           </nav>
 
           <header className="mt-5 border-b border-(--color-border) pb-8">
-            <h1 className="text-3xl font-bold sm:text-4xl">{realisation.titre}</h1>
+            <h1 className="display display-lg">{realisation.titre}</h1>
             <p className="mt-4 text-lg leading-relaxed text-(--color-muted)">
               {realisation.descriptifCourt}
             </p>
@@ -72,7 +72,7 @@ export default async function PageRealisation({ params }: Props) {
                 {realisation.technologies.map((t) => (
                   <li
                     key={t}
-                    className="rounded border border-(--color-border) px-2.5 py-1 font-mono text-[11px] text-(--color-tech)"
+                    className="rounded border border-(--color-border) px-2.5 py-1 text-[11px] tracking-[0.1em] uppercase text-(--color-tech)"
                   >
                     {t}
                   </li>
@@ -89,7 +89,7 @@ export default async function PageRealisation({ params }: Props) {
                       href={lien.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-(--color-border) px-3.5 py-1.5 text-[13px] text-(--color-muted) transition-colors hover:border-(--color-accent) hover:text-(--color-accent)"
+                      className="inline-flex items-center gap-1.5 border border-(--color-border) px-3.5 py-1.5 text-[13px] text-(--color-muted) transition-colors hover:border-(--color-accent) hover:text-(--color-accent)"
                     >
                       {lien.libelle}
                       <svg
@@ -118,7 +118,7 @@ export default async function PageRealisation({ params }: Props) {
               alt={realisation.titre}
               width={1200}
               height={675}
-              className="mt-8 w-full rounded-lg border border-(--color-border) object-cover"
+              className="mt-8 w-full border border-(--color-border) object-cover"
             />
           )}
 
@@ -126,7 +126,7 @@ export default async function PageRealisation({ params }: Props) {
             {sections.map((s, i) => (
               <section key={s.id} id={s.id} className="scroll-mt-28">
                 <h2 className="mb-4 flex items-baseline gap-3 text-2xl font-bold">
-                  <span className="font-mono text-sm text-(--color-accent)">
+                  <span className="text-sm text-(--color-accent)">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   {s.titre}
@@ -138,7 +138,7 @@ export default async function PageRealisation({ params }: Props) {
 
           {/* Navigation circulaire : compétences rattachées */}
           <section className="mt-16 border-t border-(--color-border) pt-8">
-            <h2 className="font-mono text-sm tracking-widest text-(--color-accent) uppercase">
+            <h2 className="text-sm tracking-widest text-(--color-accent) uppercase">
               Compétences mobilisées dans cette réalisation
             </h2>
             {realisation.competences?.length ? (
@@ -147,11 +147,11 @@ export default async function PageRealisation({ params }: Props) {
                   <li key={c.slug}>
                     <Link
                       href={`/competences/${c.slug}`}
-                      className="flex items-center justify-between gap-3 rounded-lg border border-(--color-border) bg-(--color-surface) p-4 transition-colors hover:border-(--color-accent)"
+                      className="flex items-center justify-between gap-3 panel p-4 transition-colors hover:border-(--color-accent)"
                     >
                       <span className="text-sm font-medium">{c.titre}</span>
                       <span
-                        className="shrink-0 font-mono text-[10px] tracking-wider uppercase"
+                        className="shrink-0 text-[10px] font-semibold tracking-[0.18em] uppercase"
                         style={{
                           color: c.domaine === 'technique' ? 'var(--color-tech)' : 'var(--color-human)',
                         }}
@@ -173,7 +173,7 @@ export default async function PageRealisation({ params }: Props) {
         {/* Sous-menu latéral : accès direct aux autres réalisations */}
         <aside className="mt-16 hidden lg:mt-0 lg:block">
           <div className="sticky top-28">
-            <p className="font-mono text-[11px] tracking-widest text-(--color-muted) uppercase">
+            <p className="text-[11px] tracking-[0.1em] uppercase tracking-widest text-(--color-muted) uppercase">
               Autres réalisations
             </p>
             <ul className="mt-4 space-y-1">
@@ -190,7 +190,7 @@ export default async function PageRealisation({ params }: Props) {
             </ul>
             <Link
               href="/realisations"
-              className="mt-4 inline-block font-mono text-xs text-(--color-accent) hover:underline"
+              className="mt-4 inline-block text-xs text-(--color-accent) hover:underline"
             >
               Toutes les réalisations →
             </Link>

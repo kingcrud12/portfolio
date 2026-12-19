@@ -65,7 +65,7 @@ export default function Frise({ experiences }: { experiences: Experience[] }) {
               aria-hidden
             />
 
-            <div className="rounded-lg border border-(--color-border) bg-(--color-surface)">
+            <div className="panel">
               {/* 1er niveau de lecture */}
               <div className="flex items-start gap-4 p-5">
                 {exp.logoUrl ? (
@@ -96,7 +96,7 @@ export default function Frise({ experiences }: { experiences: Experience[] }) {
                   )
                 ) : (
                   <span
-                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded border border-(--color-border) font-mono text-sm"
+                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded border border-(--color-border) text-sm"
                     style={{ color: couleur }}
                   >
                     {exp.lieu?.[0]?.toUpperCase() ?? '·'}
@@ -106,16 +106,16 @@ export default function Frise({ experiences }: { experiences: Experience[] }) {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <span
-                      className="font-mono text-[10px] tracking-wider uppercase"
+                      className="text-[10px] font-semibold tracking-[0.18em] uppercase"
                       style={{ color: couleur }}
                     >
                       {LIBELLE_TYPE[exp.type]}
                     </span>
-                    <span className="font-mono text-[11px] text-(--color-muted)">
+                    <span className="text-[11px] tracking-[0.1em] uppercase text-(--color-muted)">
                       {periode(exp)}
                     </span>
                     {exp.statut && (
-                      <span className="rounded border border-(--color-border) px-1.5 py-0.5 font-mono text-[10px] text-(--color-muted) capitalize">
+                      <span className="rounded border border-(--color-border) px-1.5 py-0.5 text-[10px] tracking-[0.12em] uppercase text-(--color-muted) capitalize">
                         {exp.statut}
                       </span>
                     )}
@@ -142,7 +142,7 @@ export default function Frise({ experiences }: { experiences: Experience[] }) {
                       type="button"
                       onClick={() => setOuvert(estOuvert ? null : exp.slug)}
                       aria-expanded={estOuvert}
-                      className="mt-3 font-mono text-xs text-(--color-accent) hover:underline"
+                      className="mt-3 text-xs text-(--color-accent) hover:underline"
                     >
                       {estOuvert ? '− Masquer le détail' : '+ Voir le détail'}
                     </button>
@@ -155,7 +155,7 @@ export default function Frise({ experiences }: { experiences: Experience[] }) {
                 <div className="border-t border-(--color-border) p-5">
                   {exp.responsabilite && (
                     <p className="mb-4 text-sm">
-                      <span className="font-mono text-[11px] tracking-widest text-(--color-muted) uppercase">
+                      <span className="text-[11px] tracking-[0.1em] uppercase tracking-widest text-(--color-muted) uppercase">
                         Responsabilité
                       </span>
                       <br />
@@ -167,7 +167,7 @@ export default function Frise({ experiences }: { experiences: Experience[] }) {
 
                   {exp.realisations?.length ? (
                     <div className="mt-5">
-                      <p className="font-mono text-[11px] tracking-widest text-(--color-muted) uppercase">
+                      <p className="text-[11px] tracking-[0.1em] uppercase tracking-widest text-(--color-muted) uppercase">
                         Réalisations rattachées
                       </p>
                       <ul className="mt-2 flex flex-wrap gap-2">
@@ -187,7 +187,7 @@ export default function Frise({ experiences }: { experiences: Experience[] }) {
 
                   {exp.competences?.length ? (
                     <div className="mt-4">
-                      <p className="font-mono text-[11px] tracking-widest text-(--color-muted) uppercase">
+                      <p className="text-[11px] tracking-[0.1em] uppercase tracking-widest text-(--color-muted) uppercase">
                         Compétences rattachées
                       </p>
                       <ul className="mt-2 flex flex-wrap gap-2">

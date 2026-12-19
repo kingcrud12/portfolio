@@ -37,17 +37,17 @@ export default async function PageContact() {
   return (
     <div className="mx-auto max-w-3xl px-5 py-16">
       <header className="max-w-2xl">
-        <p className="font-mono text-xs tracking-widest text-(--color-accent) uppercase">
+        <p className="eyebrow">
           Contact
         </p>
-        <h1 className="mt-4 text-3xl font-bold sm:text-4xl">Me joindre</h1>
+        <h1 className="display display-lg mt-5">Me joindre</h1>
         <p className="mt-4 leading-relaxed text-(--color-muted)">
           Une question, une proposition de collaboration ou un projet à discuter :
           voici comment me contacter directement.
         </p>
       </header>
 
-      <div className="mt-12 rounded-lg border border-(--color-border) bg-(--color-surface) p-6 sm:p-8">
+      <div className="mt-12 panel p-6 sm:p-8">
         <div className="flex items-center gap-4 border-b border-(--color-border) pb-6">
           {profil.photoUrl ? (
             <Image
@@ -55,10 +55,10 @@ export default async function PageContact() {
               alt={`${profil.prenom} ${profil.nom}`}
               width={64}
               height={64}
-              className="h-16 w-16 rounded-full border border-(--color-border) object-cover"
+              className="h-16 w-16 object-cover grayscale"
             />
           ) : (
-            <span className="flex h-16 w-16 items-center justify-center rounded-full border border-(--color-border) bg-(--color-surface-2) font-mono text-(--color-accent)">
+            <span className="display-sm flex h-16 w-16 items-center justify-center bg-(--color-text) text-(--color-bg)">
               {profil.prenom?.[0]}
               {profil.nom?.[0]}
             </span>
@@ -67,7 +67,7 @@ export default async function PageContact() {
             <p className="text-lg font-semibold">
               {profil.prenom} {profil.nom}
             </p>
-            <p className="font-mono text-sm text-(--color-muted)">{profil.titre}</p>
+            <p className="text-sm text-(--color-muted)">{profil.titre}</p>
             {profil.ville && (
               <p className="mt-0.5 text-sm text-(--color-muted)">{profil.ville}</p>
             )}
@@ -77,7 +77,7 @@ export default async function PageContact() {
         <dl className="mt-6 grid gap-5 sm:grid-cols-2">
           {coordonnees.map((c) => (
             <div key={c.label}>
-              <dt className="font-mono text-[11px] tracking-widest text-(--color-muted) uppercase">
+              <dt className="text-[11px] tracking-[0.1em] uppercase tracking-widest text-(--color-muted) uppercase">
                 {c.label}
               </dt>
               <dd className="mt-1">
@@ -97,7 +97,7 @@ export default async function PageContact() {
         {profil.email && (
           <a
             href={`mailto:${profil.email}`}
-            className="mt-8 inline-block rounded-md bg-(--color-accent) px-5 py-2.5 font-mono text-sm font-medium text-(--color-bg) transition-colors hover:bg-(--color-accent-dim)"
+            className="btn btn-ink mt-8"
           >
             Envoyer un message
           </a>
