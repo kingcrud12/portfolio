@@ -78,7 +78,7 @@ export default function SceneAppareils() {
           {/* L'écran prend la proportion exacte de la capture : aucun
               recadrage, aucune bande noire. */}
           <img
-            src="/images/root_academy.png"
+            src="/images/root_academy.jpg"
             alt="Root Academy : catalogue des formations les plus suivies"
             width={3009}
             height={1573}

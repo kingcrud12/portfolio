@@ -181,6 +181,17 @@ body {
   letter-spacing: -0.02em;
 }
 
+/* Nom de projet dans la liste des travaux : plus grand qu'un titre de
+   section, puisque c'est le seul mot que le lecteur doit retenir de la
+   ligne. */
+.t-projet {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
 /* Étiquette : la voix « donnée ». Mono, petite, espacée, jamais en gras. */
 .tag {
   font-family: var(--font-mono);
