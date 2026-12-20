@@ -1,92 +1,78 @@
-import Link from 'next/link'
+import { Link } from 'react-router-dom'
 
-import type { Profil } from '@/sanity/types'
-
-const navigation = [
-  { href: '/presentation', label: 'Présentation' },
-  { href: '/competences', label: 'Compétences' },
-  { href: '/realisations', label: 'Réalisations' },
-  { href: '/parcours', label: 'Parcours' },
-  { href: '/contact', label: 'Contact' },
-]
+import HeureLocale from '@/components/HeureLocale'
+import { profil } from '@/content'
 
 /**
- * Pavé de coordonnées répété sur chaque page (exigence de la grille :
- * l'espace contact est accessible par le menu ET présent dans chaque page).
+ * Pied de page.
+ *
+ * Trois colonnes de métadonnées — version, heure locale, réseaux — et le nom
+ * en grand. L'heure locale n'est pas un gadget : elle dit à un interlocuteur
+ * étranger s'il est raisonnable d'appeler maintenant.
  */
-export default function Footer({ profil }: { profil: Profil }) {
-  const coordonnees = [
-    profil.email && { libelle: profil.email, href: `mailto:${profil.email}` },
-    profil.telephone && {
-      libelle: profil.telephone,
-      href: `tel:${profil.telephone.replace(/\s/g, '')}`,
-    },
-    profil.linkedin && { libelle: 'LinkedIn', href: profil.linkedin, externe: true },
-    profil.github && { libelle: 'GitHub', href: profil.github, externe: true },
-  ].filter(Boolean) as { libelle: string; href: string; externe?: boolean }[]
+const VERSION_ANNEE = 2026
+const VERSION_NOM = 'Édition 1'
+
+export default function Footer() {
+  const reseaux = (profil.reseaux ?? []).filter((r) => r.url.trim() !== '')
 
   return (
-    <footer className="mt-24 border-t border-(--color-border) bg-(--color-surface)">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
-        <div>
-          <p className="surtitre">Contact</p>
-          <p className="mt-4 font-display text-xl font-semibold">
+    <footer className="border-t border-line px-6 py-14 sm:px-10">
+      <div className="mx-auto max-w-[1400px]">
+        <div className="grid gap-10 sm:grid-cols-3">
+          <div>
+            <p className="tag">Version</p>
+            <p className="mt-3 text-sm text-prose">
+              {VERSION_ANNEE} © {VERSION_NOM}
+            </p>
+          </div>
+
+          <div>
+            <p className="tag">Heure locale</p>
+            <p className="mt-3 text-sm text-prose">
+              <HeureLocale />
+            </p>
+          </div>
+
+          <div>
+            <p className="tag">Réseaux</p>
+            {reseaux.length > 0 ? (
+              <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
+                {reseaux.map((reseau) => (
+                  <li key={reseau.nom}>
+                    <a
+                      href={reseau.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-sm text-prose underline-offset-4 transition-colors hover:text-accent hover:underline"
+                    >
+                      {reseau.nom}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <a
+                href={`mailto:${profil.email}`}
+                className="mt-3 block text-sm text-prose underline-offset-4 transition-colors hover:text-accent hover:underline"
+              >
+                {profil.email}
+              </a>
+            )}
+          </div>
+        </div>
+
+        <div className="mt-14 flex flex-wrap items-end justify-between gap-6 border-t border-line pt-8">
+          <p className="t2">
             {profil.prenom} {profil.nom}
           </p>
-          <p className="mt-1 text-sm text-(--color-muted)">{profil.titre}</p>
-          {profil.ville && (
-            <p className="mt-1 text-sm text-(--color-muted)">{profil.ville}</p>
-          )}
-          {profil.email && (
-            <a href={`mailto:${profil.email}`} className="bouton bouton-secondaire mt-5">
-              Écrire un message
-            </a>
-          )}
+          <Link
+            to="/styleguide"
+            className="tag transition-colors hover:text-ink"
+          >
+            Système de design
+          </Link>
         </div>
-
-        <div>
-          <p className="font-mono text-[11px] tracking-widest text-(--color-muted) uppercase">
-            Coordonnées
-          </p>
-          <ul className="mt-4 space-y-2 text-sm">
-            {coordonnees.map((c) => (
-              <li key={c.href}>
-                <a
-                  href={c.href}
-                  target={c.externe ? '_blank' : undefined}
-                  rel={c.externe ? 'noreferrer' : undefined}
-                  className="break-all text-(--color-muted) transition-colors hover:text-(--color-accent)"
-                >
-                  {c.libelle}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <p className="font-mono text-[11px] tracking-widest text-(--color-muted) uppercase">
-            Navigation
-          </p>
-          <ul className="mt-4 space-y-2 text-sm">
-            {navigation.map((l) => (
-              <li key={l.href}>
-                <Link
-                  href={l.href}
-                  className="text-(--color-muted) transition-colors hover:text-(--color-accent)"
-                >
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      <div className="border-t border-(--color-border)">
-        <p className="mx-auto max-w-6xl px-5 py-5 font-mono text-xs text-(--color-muted)">
-          © {new Date().getFullYear()} {profil.prenom} {profil.nom}
-        </p>
       </div>
     </footer>
   )

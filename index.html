@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Yann Dipita — Développeur web et mobile</title>
+    <meta
+      name="description"
+      content="Développeur web et mobile basé à Paris. Je gère des projets du recueil du besoin au déploiement."
+    />
+
+    <!-- Thème appliqué avant le premier rendu : sans ce script, un visiteur
+         en thème sombre verrait le fond clair pendant une image. -->
+    <script>
+      try {
+        var choix = localStorage.getItem('theme')
+        if (choix === 'dark' || choix === 'light') {
+          document.documentElement.setAttribute('data-theme', choix)
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,28 +1,30 @@
+import type { ReactNode } from 'react'
+
 /**
- * En-tête de page : surtitre, titre, chapeau.
- * Partagé par toutes les pages de second niveau pour que le point de départ
- * du regard soit au même endroit d'une page à l'autre.
+ * En-tête commun aux pages intérieures.
+ *
+ * Même gabarit partout — surtitre, titre, chapô — pour qu'on sache toujours
+ * où l'on est sans avoir à relire la barre de navigation.
  */
 export default function EnTetePage({
   surtitre,
   titre,
-  chapeau,
+  chapo,
+  enfants,
 }: {
   surtitre: string
   titre: string
-  chapeau?: string
+  chapo?: string
+  enfants?: ReactNode
 }) {
   return (
-    <header className="max-w-2xl">
-      <p className="surtitre">{surtitre}</p>
-      <h1 className="mt-4 font-display text-3xl font-bold sm:text-[2.5rem] sm:leading-[1.1]">
-        {titre}
-      </h1>
-      {chapeau && (
-        <p className="mt-5 text-[17px] leading-relaxed text-(--color-prose)">
-          {chapeau}
-        </p>
-      )}
+    <header className="border-b border-line px-6 pt-24 pb-16 sm:px-10 sm:pt-32">
+      <div className="mx-auto max-w-[1400px]">
+        <p className="tag">{surtitre}</p>
+        <h1 className="t1 mt-8 max-w-4xl">{titre}</h1>
+        {chapo && <p className="lede mt-8 max-w-2xl">{chapo}</p>}
+        {enfants}
+      </div>
     </header>
   )
 }
