@@ -79,35 +79,34 @@ export default function Projet() {
           traite une capture comme une illustration, alors qu'elle est la
           pièce à conviction. Une bande teintée la pose, un filet la termine
           et une légende la nomme. */}
-      {visuelsDe(projet).map((visuel) =>
-        visuel.cadre === 'large' ? (
-          <figure key={visuel.src} className="border-b border-line bg-surface">
-            <Reveal>
-              <img src={visuel.src} alt={visuel.alt} className="block h-auto w-full" />
-            </Reveal>
-            <figcaption className="px-6 py-5 sm:px-10">
-              <p className="tag mx-auto max-w-[1400px]">{visuel.alt}</p>
-            </figcaption>
-          </figure>
-        ) : (
-          // Capture mobile : elle ne s'étire pas, elle se pose au centre
-          <figure
-            key={visuel.src}
-            className="border-b border-line bg-surface-2 px-6 py-(--spacing-section) sm:px-10"
-          >
-            <Reveal>
-              <img
-                src={visuel.src}
-                alt={visuel.alt}
-                className="mx-auto block h-auto w-[min(20rem,70vw)]"
-              />
-            </Reveal>
-            <figcaption className="mt-10">
-              <p className="tag mx-auto max-w-[1400px]">{visuel.alt}</p>
-            </figcaption>
-          </figure>
-        ),
-      )}
+      {/* Les visuels respirent : ils s'alignent sur la colonne du titre et
+          s'arrêtent bien avant le bord droit. Une capture qui touche les
+          deux bords de la fenêtre écrase le texte qui l'entoure, et une
+          capture encadrée au filet se lit comme une vignette. Ni l'un ni
+          l'autre : une image posée sur la page, tenue par la grille, et un
+          filet sous elle en guise de sol. */}
+      <div className="px-6 py-(--spacing-section) sm:px-10">
+        <div className="mx-auto max-w-[1400px]">
+          {visuelsDe(projet).map((visuel) => (
+            <figure key={visuel.src} className="mb-20 w-full max-w-[64rem] last:mb-0">
+              <Reveal>
+                <img
+                  src={visuel.src}
+                  alt={visuel.alt}
+                  className={
+                    visuel.cadre === 'large'
+                      ? // Le filet sert de sol à la capture
+                        'block h-auto w-full border-b border-line'
+                      : // Un téléphone n'a pas besoin de sol : il se tient seul
+                        'block h-auto w-[min(17rem,62vw)]'
+                  }
+                />
+              </Reveal>
+              <figcaption className="tag mt-4">{visuel.alt}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
 
       <div className="mx-auto grid max-w-[1400px] gap-16 px-6 pb-(--spacing-section) sm:px-10 lg:grid-cols-[1fr_1.4fr] lg:gap-24">
         <div>
