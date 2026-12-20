@@ -1,8 +1,7 @@
-import { Link } from 'react-router-dom'
-
 import EnTetePage from '@/components/EnTetePage'
+import LienSuivant from '@/components/LienSuivant'
 import Reveal from '@/components/Reveal'
-import { apropos, parcours } from '@/content'
+import { apropos, parcours, profil } from '@/content'
 
 /** « 2024-03 » devient « mars 2024 ». */
 function mois(valeur: string) {
@@ -17,7 +16,32 @@ function mois(valeur: string) {
 export default function APropos() {
   return (
     <>
-      <EnTetePage surtitre="À propos" titre={apropos.titre} />
+      <EnTetePage
+        surtitre="À propos"
+        titre={apropos.titre}
+        enfants={
+          <dl className="mt-14 grid gap-10 border-t border-line pt-10 sm:grid-cols-3">
+            <div>
+              <dt className="tag">Poste actuel</dt>
+              <dd className="mt-4 text-prose">
+                {parcours[0].intitule}
+                <br />
+                {parcours[0].lieu}
+              </dd>
+            </div>
+            <div>
+              <dt className="tag">Lieu</dt>
+              <dd className="mt-4 text-prose">{profil.ville}, France</dd>
+            </div>
+            <div>
+              <dt className="tag">Disponibilité</dt>
+              <dd className="mt-4 text-prose">
+                Missions freelance et postes en CDI
+              </dd>
+            </div>
+          </dl>
+        }
+      />
 
       <section className="px-6 py-(--spacing-section) sm:px-10">
         <div className="mx-auto grid max-w-[1400px] gap-16 lg:grid-cols-[1.2fr_1fr] lg:gap-24">
@@ -97,14 +121,7 @@ export default function APropos() {
         </div>
       </section>
 
-      <section className="border-t border-line px-6 py-(--spacing-section) sm:px-10">
-        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-8">
-          <p className="t2 max-w-xl">Un projet à cadrer, une équipe à renforcer ?</p>
-          <Link to="/contact" className="btn btn-ink">
-            Me contacter
-          </Link>
-        </div>
-      </section>
+      <LienSuivant surtitre="Page suivante" titre="Contact" to="/contact" />
     </>
   )
 }

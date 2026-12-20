@@ -2,7 +2,7 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 
 import EnTetePage from '@/components/EnTetePage'
 import Reveal from '@/components/Reveal'
-import { projetParSlug, projetSuivant } from '@/content'
+import { projetParSlug, projetSuivant, projets, visuelsDe } from '@/content'
 
 /**
  * Page d'un projet.
@@ -29,20 +29,48 @@ export default function Projet() {
         titre={projet.nom}
         chapo={projet.resume}
         enfants={
-          <dl className="mt-12 grid gap-8 border-t border-line pt-8 sm:grid-cols-3">
-            <div>
-              <dt className="tag">Rôle</dt>
-              <dd className="mt-3 text-prose">{projet.role}</dd>
-            </div>
-            <div>
-              <dt className="tag">Nature</dt>
-              <dd className="mt-3 text-prose">{projet.sujet}</dd>
-            </div>
-            <div>
-              <dt className="tag">État</dt>
-              <dd className="mt-3 text-prose">{projet.etat}</dd>
-            </div>
-          </dl>
+          <>
+            <dl className="mt-14 grid gap-10 border-t border-line pt-10 sm:grid-cols-3">
+              <div>
+                <dt className="tag">Rôle & prestations</dt>
+                <dd className="mt-4">
+                  <p className="text-ink">{projet.role}</p>
+                  <ul className="mt-2">
+                    {projet.services.map((service) => (
+                      <li key={service} className="text-prose">
+                        {service}
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+              <div>
+                <dt className="tag">Lieu & année</dt>
+                <dd className="mt-4 text-prose">
+                  {projet.lieu}
+                  <br />
+                  {projet.annee}
+                </dd>
+              </div>
+              <div>
+                <dt className="tag">État</dt>
+                <dd className="mt-4 text-prose">{projet.etat}</dd>
+              </div>
+            </dl>
+
+            {/* Le lien n'apparaît que si le projet est visitable : un bouton
+                qui mène à une page morte coûte plus qu'il ne rapporte. */}
+            {projet.lien && (
+              <a
+                href={projet.lien.url}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-ink mt-10"
+              >
+                {projet.lien.libelle} ↗
+              </a>
+            )}
+          </>
         }
       />
 
@@ -51,20 +79,35 @@ export default function Projet() {
           traite une capture comme une illustration, alors qu'elle est la
           pièce à conviction. Une bande teintée la pose, un filet la termine
           et une légende la nomme. */}
-      <figure className="border-b border-line bg-surface">
-        <Reveal>
-          <img
-            src={projet.image}
-            alt={`Interface de ${projet.nom}`}
-            className="block h-auto w-full"
-          />
-        </Reveal>
-        <figcaption className="px-6 py-5 sm:px-10">
-          <p className="tag mx-auto max-w-[1400px]">
-            {projet.nom} — {projet.sujet}
-          </p>
-        </figcaption>
-      </figure>
+      {visuelsDe(projet).map((visuel) =>
+        visuel.cadre === 'large' ? (
+          <figure key={visuel.src} className="border-b border-line bg-surface">
+            <Reveal>
+              <img src={visuel.src} alt={visuel.alt} className="block h-auto w-full" />
+            </Reveal>
+            <figcaption className="px-6 py-5 sm:px-10">
+              <p className="tag mx-auto max-w-[1400px]">{visuel.alt}</p>
+            </figcaption>
+          </figure>
+        ) : (
+          // Capture mobile : elle ne s'étire pas, elle se pose au centre
+          <figure
+            key={visuel.src}
+            className="border-b border-line bg-surface-2 px-6 py-(--spacing-section) sm:px-10"
+          >
+            <Reveal>
+              <img
+                src={visuel.src}
+                alt={visuel.alt}
+                className="mx-auto block h-auto w-[min(20rem,70vw)]"
+              />
+            </Reveal>
+            <figcaption className="mt-10">
+              <p className="tag mx-auto max-w-[1400px]">{visuel.alt}</p>
+            </figcaption>
+          </figure>
+        ),
+      )}
 
       <div className="mx-auto grid max-w-[1400px] gap-16 px-6 pb-(--spacing-section) sm:px-10 lg:grid-cols-[1fr_1.4fr] lg:gap-24">
         <div>
@@ -126,15 +169,27 @@ export default function Projet() {
         </div>
       </section>
 
-      {/* Jamais de cul-de-sac : le projet suivant, puis le contact */}
+      {/* Jamais de cul-de-sac : le projet suivant, puis la liste entière */}
       <nav className="border-t border-line px-6 py-14 sm:px-10">
         <div className="mx-auto max-w-[1400px]">
           <p className="tag">Projet suivant</p>
-          <Link to={`/projets/${suivant.slug}`} className="row mt-6 block">
-            <div className="flex items-baseline justify-between gap-8 py-6">
-              <span className="row-move t-projet">{suivant.nom}</span>
-              <span className="row-arrow shrink-0 text-xl">→</span>
+          <Link to={`/projets/${suivant.slug}`} className="group mt-6 block">
+            <div className="flex items-baseline justify-between gap-8 border-b border-line py-6 transition-transform duration-500 ease-out group-hover:translate-x-2">
+              <span className="t-projet">{suivant.nom}</span>
+              <span className="shrink-0 text-xl">→</span>
             </div>
+          </Link>
+
+          <Link
+            to="/#travaux"
+            className="group mt-6 flex items-baseline justify-between gap-8 py-2"
+          >
+            <span className="tag transition-colors group-hover:text-ink">
+              Tous les travaux
+            </span>
+            <span className="tag transition-colors group-hover:text-ink">
+              {String(projets.length).padStart(2, '0')}
+            </span>
           </Link>
         </div>
       </nav>

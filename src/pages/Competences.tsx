@@ -1,6 +1,5 @@
-import { Link } from 'react-router-dom'
-
 import EnTetePage from '@/components/EnTetePage'
+import LienSuivant from '@/components/LienSuivant'
 import Reveal from '@/components/Reveal'
 import { humaines, techniques, type Competence } from '@/content'
 
@@ -45,6 +44,28 @@ export default function Competences() {
         surtitre="Compétences"
         titre="Ce que je sais faire, et ce que ça permet"
         chapo="Chaque ligne dit ce que la compétence rend possible, pas ce qu’elle est : « maîtrise de Selenium » ne renseigne personne, « rendre les régressions visibles avant les utilisateurs » se discute."
+        enfants={
+          <dl className="mt-14 grid gap-10 border-t border-line pt-10 sm:grid-cols-3">
+            <div>
+              <dt className="tag">Techniques</dt>
+              <dd className="mt-4 text-prose">
+                {String(techniques.length).padStart(2, '0')}
+              </dd>
+            </div>
+            <div>
+              <dt className="tag">Humaines</dt>
+              <dd className="mt-4 text-prose">
+                {String(humaines.length).padStart(2, '0')}
+              </dd>
+            </div>
+            <div>
+              <dt className="tag">Mises en pratique</dt>
+              <dd className="mt-4 text-prose">
+                Sur les quatre projets de la page Travaux
+              </dd>
+            </div>
+          </dl>
+        }
       />
 
       <section className="px-6 py-(--spacing-section) sm:px-10">
@@ -79,14 +100,7 @@ export default function Competences() {
         </div>
       </section>
 
-      <section className="border-t border-line px-6 py-(--spacing-section) sm:px-10">
-        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-8">
-          <p className="t2 max-w-xl">Ces compétences, appliquées à des produits livrés.</p>
-          <Link to="/a-propos" className="btn btn-ink">
-            Voir comment je travaille
-          </Link>
-        </div>
-      </section>
+      <LienSuivant surtitre="Page suivante" titre="À propos" to="/a-propos" />
     </>
   )
 }

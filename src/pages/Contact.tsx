@@ -1,4 +1,5 @@
 import EnTetePage from '@/components/EnTetePage'
+import LienSuivant from '@/components/LienSuivant'
 import Reveal from '@/components/Reveal'
 import { profil } from '@/content'
 
@@ -81,6 +82,7 @@ export default function Contact() {
           </ul>
         </div>
       </section>
+      <LienSuivant surtitre="Revenir aux" titre="Travaux récents" to="/#travaux" />
     </>
   )
 }

@@ -14,6 +14,16 @@ export type Decision = {
   corps: string
 }
 
+/**
+ * Une image de la page de détail. « large » occupe toute la largeur de
+ * l'écran, « telephone » se range dans la bande des captures mobiles.
+ */
+export type Visuel = {
+  src: string
+  alt: string
+  cadre: 'large' | 'telephone'
+}
+
 export type Pile = {
   groupe: string
   outils: string[]
@@ -26,8 +36,15 @@ export type Projet = {
   sujet: string
   role: string
   annee: string
+  /** Vignette de la liste d'accueil et du visuel suiveur. */
   image: string
   format: 'paysage' | 'portrait'
+  /** Les prestations réellement assurées, deux à cinq lignes. */
+  services: string[]
+  lieu: string
+  /** Visuels de la page de détail, dans l'ordre. L'image de couverture
+   *  ouvre la page si rien n'est précisé. */
+  visuels?: Visuel[]
   /** Ouverture de la page de détail : le projet en deux phrases. */
   resume: string
   /** Le besoin, avant le code. */
@@ -51,6 +68,14 @@ export const projets: Projet[] = [
     annee: '2026',
     image: '/images/tickeazy.jpg',
     format: 'paysage',
+    services: [
+      'Conception produit',
+      'API et modèle de données',
+      'Consoles d’administration',
+      'Application de contrôle',
+      'Mise en production',
+    ],
+    lieu: 'Paris, France',
     resume:
       'Une billetterie en ligne pour les concerts, festivals et spectacles de la scène afro, posée sur une plateforme mutualisée où chaque organisateur garde sa propre billettique.',
     contexte:
@@ -85,6 +110,7 @@ export const projets: Projet[] = [
     ],
     etat:
       'En production, en développement actif : le catalogue, les deux consoles et le contrôle par QR code fonctionnent de bout en bout.',
+    lien: { libelle: 'Site en ligne', url: 'https://tickeazy.fr' },
   },
   {
     slug: 'root-academy',
@@ -94,6 +120,13 @@ export const projets: Projet[] = [
     annee: '2025',
     image: '/images/root_academy.jpg',
     format: 'paysage',
+    services: [
+      'Architecture du serveur',
+      'Client web',
+      'Client mobile',
+      'Environnement de développement',
+    ],
+    lieu: 'Paris, France',
     resume:
       'Un catalogue de formations au numérique, ses pages de cours détaillées et le serveur qui les sert — en web comme en mobile.',
     contexte:
@@ -136,6 +169,25 @@ export const projets: Projet[] = [
     annee: '2024',
     image: '/images/flyxy-proj.jpg',
     format: 'paysage',
+    services: [
+      'Application mobile iOS et Android',
+      'Backend et intégration de l’API PRIM',
+      'Site de présentation',
+      'Livraison automatisée',
+    ],
+    lieu: 'Île-de-France',
+    visuels: [
+      {
+        src: '/images/flyxy-proj.jpg',
+        alt: 'Page d’accueil du site Flyxy',
+        cadre: 'large',
+      },
+      {
+        src: '/images/flyxy-carte.png',
+        alt: 'Carte des prochains départs dans l’application Flyxy',
+        cadre: 'telephone',
+      },
+    ],
     resume:
       'Une application mobile qui donne les prochains départs en Île-de-France — bus, train, métro, RER, tram — et laisse les voyageurs se signaler les incidents entre eux.',
     contexte:
@@ -179,6 +231,13 @@ export const projets: Projet[] = [
     annee: '2025',
     image: '/images/malea.jpg',
     format: 'paysage',
+    services: [
+      'Application mobile iOS et Android',
+      'Messagerie chiffrée',
+      'Intégration cartographique',
+      'Site et documents légaux',
+    ],
+    lieu: 'France',
     resume:
       'Une application pour trouver autour de soi un commerce, un restaurant ou un professionnel, et en parler à ses proches dans une messagerie chiffrée.',
     contexte:
@@ -215,6 +274,18 @@ export const projets: Projet[] = [
     etat: 'Application livrée, site de présentation et documents légaux en ligne.',
   },
 ]
+
+/** Les visuels d'un projet : sa couverture si rien d'autre n'est fourni. */
+export function visuelsDe(projet: Projet): Visuel[] {
+  if (projet.visuels?.length) return projet.visuels
+  return [
+    {
+      src: projet.image,
+      alt: `Interface de ${projet.nom}`,
+      cadre: 'large',
+    },
+  ]
+}
 
 /** Retrouve un projet par son identifiant d'adresse. */
 export function projetParSlug(slug: string | undefined) {
