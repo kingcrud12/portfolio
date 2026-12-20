@@ -53,13 +53,13 @@ export default function Accueil() {
         blocs={[
           {
             texte:
-              "Je transforme votre idée en produit qui tourne. Du premier atelier jusqu\u2019au déploiement, sans rupture ni intermédiaire. Du logiciel livré, testé, maintenu.",
+              "Du cadrage initial au déploiement, j’accompagne votre projet sans rupture ni intermédiaire. Pas de prototype jetable : du logiciel livré, testé et maintenable.",
             className: "t-declaration",
             largeur: "max-w-3xl",
           },
           {
             texte:
-              "Des applications publiées sur l\u2019App Store et Google Play, des plateformes web en production : le mobile, le web et l\u2019automatisation des tests sont trois métiers que je pratique ensemble, et c\u2019est ce qui me permet de livrer vite sans livrer fragile.",
+              "Habitué aux exigences de production — sur l’App Store, Google Play et le web — j’intègre l’automatisation des tests dès le premier jour. Résultat : des mises en production rapides, sans régressions.",
             className: "t-appui",
             largeur: "max-w-xl",
             aligne: "droite",

@@ -1,5 +1,3 @@
-import { Link } from 'react-router-dom'
-
 import HeureLocale from '@/components/HeureLocale'
 import { profil } from '@/content'
 
@@ -62,16 +60,10 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-wrap items-end justify-between gap-6 border-t border-line pt-8 sm:mt-14">
+        <div className="mt-10 border-t border-line pt-8 sm:mt-14">
           <p className="t2">
             {profil.prenom} {profil.nom}
           </p>
-          <Link
-            to="/styleguide"
-            className="nav-lien"
-          >
-            Système de design
-          </Link>
         </div>
       </div>
     </footer>
