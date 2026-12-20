@@ -15,10 +15,10 @@ import { profil } from "@/content";
 export default function Accueil() {
   return (
     <>
-      <section className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-[1400px] flex-col justify-center px-6 py-16 sm:px-10">
-        <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+      <section className="mx-auto flex min-h-[calc(100svh-4rem)] max-w-[1400px] flex-col justify-center px-6 py-10 sm:px-10 sm:py-16">
+        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
           {/* Texte */}
-          <div>
+          <div className="min-w-0">
             <p className="tag">
               {profil.ville ? `Portfolio — ${profil.ville}` : "Portfolio"}
             </p>
@@ -45,7 +45,7 @@ export default function Accueil() {
           vide ne s'intercale entre les deux. */}
       <TexteRevele
         id="a-propos"
-        hauteur="h-[230vh]"
+        hauteur="h-[230svh]"
         blocs={[
           {
             texte:

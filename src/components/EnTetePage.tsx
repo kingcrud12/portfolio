@@ -18,11 +18,11 @@ export default function EnTetePage({
   enfants?: ReactNode
 }) {
   return (
-    <header className="border-b border-line px-6 pt-24 pb-16 sm:px-10 sm:pt-32">
+    <header className="border-b border-line px-6 pt-20 pb-12 sm:px-10 sm:pt-32 sm:pb-16">
       <div className="mx-auto max-w-[1400px]">
         <p className="tag">{surtitre}</p>
-        <h1 className="t1 mt-8 max-w-4xl">{titre}</h1>
-        {chapo && <p className="lede mt-8 max-w-2xl">{chapo}</p>}
+        <h1 className="t1 mt-6 max-w-4xl sm:mt-8">{titre}</h1>
+        {chapo && <p className="lede mt-6 max-w-2xl sm:mt-8">{chapo}</p>}
         {enfants}
       </div>
     </header>

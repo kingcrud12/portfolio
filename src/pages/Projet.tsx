@@ -30,7 +30,7 @@ export default function Projet() {
         chapo={projet.resume}
         enfants={
           <>
-            <dl className="mt-14 grid gap-10 border-t border-line pt-10 sm:grid-cols-3">
+            <dl className="mt-10 grid gap-8 border-t border-line pt-8 sm:mt-14 sm:gap-10 sm:pt-10 sm:grid-cols-3">
               <div>
                 <dt className="tag">Rôle & prestations</dt>
                 <dd className="mt-4">
@@ -88,7 +88,7 @@ export default function Projet() {
       <div className="px-6 py-(--spacing-section) sm:px-10">
         <div className="mx-auto max-w-[1400px]">
           {visuelsDe(projet).map((visuel) => (
-            <figure key={visuel.src} className="mb-20 w-full max-w-[64rem] last:mb-0">
+            <figure key={visuel.src} className="mb-14 w-full max-w-[64rem] last:mb-0 sm:mb-20">
               <Reveal>
                 <img
                   src={visuel.src}
@@ -108,7 +108,7 @@ export default function Projet() {
         </div>
       </div>
 
-      <div className="mx-auto grid max-w-[1400px] gap-16 px-6 pb-(--spacing-section) sm:px-10 lg:grid-cols-[1fr_1.4fr] lg:gap-24">
+      <div className="mx-auto grid max-w-[1400px] gap-6 px-6 pb-(--spacing-section) sm:px-10 lg:grid-cols-[1fr_1.4fr] lg:gap-24">
         <div>
           <h2 className="tag">Le contexte</h2>
         </div>
@@ -118,7 +118,7 @@ export default function Projet() {
       </div>
 
       <section className="border-t border-line px-6 py-(--spacing-section) sm:px-10">
-        <div className="mx-auto grid max-w-[1400px] gap-16 lg:grid-cols-[1fr_1.4fr] lg:gap-24">
+        <div className="mx-auto grid max-w-[1400px] gap-6 lg:grid-cols-[1fr_1.4fr] lg:gap-24">
           <h2 className="tag">Ce que j’ai livré</h2>
           <ul className="max-w-2xl">
             {projet.travail.map((ligne) => (
@@ -133,7 +133,7 @@ export default function Projet() {
       </section>
 
       <section className="border-t border-line bg-surface px-6 py-(--spacing-section) sm:px-10">
-        <div className="mx-auto grid max-w-[1400px] gap-16 lg:grid-cols-[1fr_1.4fr] lg:gap-24">
+        <div className="mx-auto grid max-w-[1400px] gap-6 lg:grid-cols-[1fr_1.4fr] lg:gap-24">
           <h2 className="tag">Décisions</h2>
           <div className="max-w-2xl">
             {projet.decisions.map((decision) => (
@@ -149,9 +149,9 @@ export default function Projet() {
       </section>
 
       <section className="border-t border-line px-6 py-(--spacing-section) sm:px-10">
-        <div className="mx-auto grid max-w-[1400px] gap-16 lg:grid-cols-[1fr_1.4fr] lg:gap-24">
+        <div className="mx-auto grid max-w-[1400px] gap-6 lg:grid-cols-[1fr_1.4fr] lg:gap-24">
           <h2 className="tag">Pile technique</h2>
-          <div className="grid max-w-2xl gap-8 sm:grid-cols-2">
+          <div className="grid max-w-2xl gap-8 md:grid-cols-2">
             {projet.pile.map((bloc) => (
               <div key={bloc.groupe}>
                 <p className="tag">{bloc.groupe}</p>
@@ -169,11 +169,11 @@ export default function Projet() {
       </section>
 
       {/* Jamais de cul-de-sac : le projet suivant, puis la liste entière */}
-      <nav className="border-t border-line px-6 py-14 sm:px-10">
+      <nav className="border-t border-line px-6 py-10 sm:px-10 sm:py-14">
         <div className="mx-auto max-w-[1400px]">
           <p className="tag">Projet suivant</p>
           <Link to={`/projets/${suivant.slug}`} className="group mt-6 block">
-            <div className="flex items-baseline justify-between gap-8 border-b border-line py-6 transition-transform duration-500 ease-out group-hover:translate-x-2">
+            <div className="flex items-baseline justify-between gap-4 border-b border-line py-6 transition-transform duration-500 ease-out group-hover:translate-x-2 sm:gap-8">
               <span className="t-projet">{suivant.nom}</span>
               <span className="shrink-0 text-xl">→</span>
             </div>

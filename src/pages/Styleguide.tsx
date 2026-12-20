@@ -36,6 +36,7 @@ const TITRES = [
   { classe: 't2', role: 'Titre de section', taille: '32 → 52 px' },
   { classe: 't3', role: 'Titre de bloc', taille: '24 → 32 px' },
   { classe: 't4', role: 'Titre de carte', taille: '19 px' },
+  { classe: 't-courriel', role: 'Adresse en grand', taille: '22 → 60 px' },
 ]
 
 export default function Styleguide() {
@@ -101,7 +102,7 @@ export default function Styleguide() {
       {/* ============================================================== */}
       <section className="mt-(--spacing-section)">
         <p className="tag">03 — Typographie</p>
-        <h2 className="t2 mt-4">Trois voix, cinq degrés</h2>
+        <h2 className="t2 mt-4">Trois voix, six degrés</h2>
 
         <div className="mt-10 grid gap-px bg-line sm:grid-cols-3">
           {[
@@ -146,7 +147,7 @@ export default function Styleguide() {
           ))}
           <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-line py-6">
             <p className="tag">Étiquette de donnée</p>
-            <p className="tag shrink-0">.tag — 11 px</p>
+            <p className="tag shrink-0">.tag — 15 px</p>
           </div>
         </div>
       </section>

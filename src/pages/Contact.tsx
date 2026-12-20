@@ -30,12 +30,12 @@ export default function Contact() {
       <section className="px-6 py-(--spacing-section) sm:px-10">
         <div className="mx-auto max-w-[1400px]">
           <a href={`mailto:${profil.email}`} className="group block">
-            <span className="t-projet block transition-colors duration-300 group-hover:text-accent">
+            <span className="t-courriel block transition-colors duration-300 group-hover:text-accent">
               {profil.email}
             </span>
           </a>
 
-          <dl className="mt-12 grid gap-8 border-t border-line pt-8 sm:grid-cols-3">
+          <dl className="mt-10 grid gap-8 border-t border-line pt-8 sm:mt-12 sm:grid-cols-3">
             {profil.telephone && (
               <div>
                 <dt className="tag">Téléphone</dt>
@@ -64,7 +64,7 @@ export default function Contact() {
       </section>
 
       <section className="border-t border-line bg-surface px-6 py-(--spacing-section) sm:px-10">
-        <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-[1fr_2fr] lg:gap-24">
+        <div className="mx-auto grid max-w-[1400px] gap-8 lg:grid-cols-[1fr_2fr] lg:gap-24">
           <div>
             <h2 className="t2">Ce qui m’aide à répondre vite</h2>
             <p className="mt-4 max-w-xs text-mute">

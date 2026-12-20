@@ -17,7 +17,7 @@ export default function Footer() {
   const reseaux = (profil.reseaux ?? []).filter((r) => r.url.trim() !== '')
 
   return (
-    <footer className="border-t border-line px-6 py-14 sm:px-10">
+    <footer className="border-t border-line px-6 py-10 sm:px-10 sm:py-14">
       <div className="mx-auto max-w-[1400px]">
         <div className="grid gap-10 sm:grid-cols-3">
           <div>
@@ -62,7 +62,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-wrap items-end justify-between gap-6 border-t border-line pt-8">
+        <div className="mt-10 flex flex-wrap items-end justify-between gap-6 border-t border-line pt-8 sm:mt-14">
           <p className="t2">
             {profil.prenom} {profil.nom}
           </p>
