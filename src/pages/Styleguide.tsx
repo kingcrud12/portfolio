@@ -118,10 +118,10 @@ export default function Styleguide() {
               classe: 'text-lg',
             },
             {
-              fonte: 'JetBrains Mono',
-              role: 'Données et étiquettes',
-              exemple: '2024 — AUJOURD’HUI',
-              classe: 'font-mono text-sm',
+              fonte: 'Newsreader, italique',
+              role: 'Étiquettes et légendes',
+              exemple: '2024 — aujourd’hui',
+              classe: 'tag text-base',
             },
           ].map((v) => (
             <div key={v.fonte} className="bg-paper p-6">

@@ -47,9 +47,7 @@ export default function Header() {
               key={lien.racine}
               to={lien.to}
               aria-current={pathname.startsWith(lien.racine) ? 'page' : undefined}
-              className={`tag px-2 py-2 transition-colors hover:text-ink sm:px-3 ${
-                pathname.startsWith(lien.racine) ? 'text-ink' : ''
-              }`}
+              className="nav-lien px-2 py-2 sm:px-3"
             >
               {lien.label}
             </Link>

@@ -7,7 +7,8 @@ import { BrowserRouter } from 'react-router-dom'
 // résolution réseau au premier affichage.
 import '@fontsource-variable/bricolage-grotesque'
 import '@fontsource-variable/instrument-sans'
-import '@fontsource-variable/jetbrains-mono'
+import '@fontsource-variable/newsreader'
+import '@fontsource-variable/newsreader/wght-italic.css'
 
 import App from '@/App'
 import '@/styles/globals.css'

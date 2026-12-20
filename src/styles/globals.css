@@ -43,12 +43,12 @@
   /* --- Typographie ------------------------------------------------------
      Trois voix. Bricolage Grotesque pour les titres : un grotesque à large
      chasse, un peu irrégulier, qui a du caractère sans crier. Instrument
-     Sans pour le texte courant, dessiné pour l'écran. JetBrains Mono pour
+     Sans pour le texte courant, dessiné pour l'écran. Newsreader pour
      tout ce qui est donnée : dates, chiffres, technologies, étiquettes —
      c'est la voix qui parle aux développeurs.                              */
   --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-etiquette: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
 
   /* --- Rythme -----------------------------------------------------------
      Une seule unité, 4 px, et des sauts qui doublent. Les sections
@@ -192,14 +192,36 @@ body {
   letter-spacing: -0.03em;
 }
 
-/* Étiquette : la voix « donnée ». Mono, petite, espacée, jamais en gras. */
+/* Étiquette : la voix « légende de magazine ».
+   Les petites capitales en chasse fixe, espacées, sont devenues la signature
+   des gabarits : on les voit sur un site sur deux. Un italique de labeur en
+   casse normale dit la même chose — ceci est une étiquette, pas du texte —
+   sans emprunter cette voix-là. */
 .tag {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-family: var(--font-etiquette);
+  font-style: italic;
+  font-size: 0.9375rem;
   font-weight: 400;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.3;
   color: var(--color-mute);
+}
+
+/* Entrée de navigation : la sans du texte, en demi-gras.
+   Une entrée de menu est une action, pas une annotation : elle ne prend pas
+   l'italique des étiquettes, qui la rendrait décorative. */
+.nav-lien {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-mute);
+  transition: color 0.2s ease;
+}
+
+.nav-lien:hover,
+.nav-lien[aria-current='page'] {
+  color: var(--color-ink);
 }
 
 /* Chapeau de section : le texte d'appui sous un titre. */
@@ -223,10 +245,11 @@ body {
   gap: 0.5rem;
   padding: 0.8125rem 1.375rem;
   border: 1px solid transparent;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
   line-height: 1;
   transition:
     background-color 0.2s ease,

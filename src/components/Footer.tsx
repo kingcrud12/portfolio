@@ -68,7 +68,7 @@ export default function Footer() {
           </p>
           <Link
             to="/styleguide"
-            className="tag transition-colors hover:text-ink"
+            className="nav-lien"
           >
             Système de design
           </Link>
