@@ -32,7 +32,8 @@ const COULEURS = [
 ]
 
 const TITRES = [
-  { classe: 't1', role: 'Déclaration d’accueil', taille: '44 → 88 px' },
+  { classe: 't1', role: 'Titre de page', taille: '44 → 88 px' },
+  { classe: 't-hero', role: 'Titre d’accueil', taille: '30 → 56 px' },
   { classe: 't2', role: 'Titre de section', taille: '32 → 52 px' },
   { classe: 't3', role: 'Titre de bloc', taille: '24 → 32 px' },
   { classe: 't4', role: 'Titre de carte', taille: '19 px' },
@@ -102,7 +103,7 @@ export default function Styleguide() {
       {/* ============================================================== */}
       <section className="mt-(--spacing-section)">
         <p className="tag">03 — Typographie</p>
-        <h2 className="t2 mt-4">Trois voix, six degrés</h2>
+        <h2 className="t2 mt-4">Trois voix, sept degrés</h2>
 
         <div className="mt-10 grid gap-px bg-line sm:grid-cols-3">
           {[
