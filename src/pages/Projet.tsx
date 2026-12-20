@@ -46,20 +46,25 @@ export default function Projet() {
         }
       />
 
-      {/* Le visuel, pleine largeur : c'est la preuve que le produit existe */}
-      <div className="px-6 py-(--spacing-section) sm:px-10">
-        <div className="mx-auto max-w-[1400px]">
-          <Reveal>
-            <div className="frame overflow-hidden">
-              <img
-                src={projet.image}
-                alt={`Interface de ${projet.nom}`}
-                className="block h-auto w-full"
-              />
-            </div>
-          </Reveal>
-        </div>
-      </div>
+      {/* Le visuel : c'est la preuve que le produit existe, donc il occupe
+          toute la largeur de l'écran. Pas de cadre autour — un encadrement
+          traite une capture comme une illustration, alors qu'elle est la
+          pièce à conviction. Une bande teintée la pose, un filet la termine
+          et une légende la nomme. */}
+      <figure className="border-b border-line bg-surface">
+        <Reveal>
+          <img
+            src={projet.image}
+            alt={`Interface de ${projet.nom}`}
+            className="block h-auto w-full"
+          />
+        </Reveal>
+        <figcaption className="px-6 py-5 sm:px-10">
+          <p className="tag mx-auto max-w-[1400px]">
+            {projet.nom} — {projet.sujet}
+          </p>
+        </figcaption>
+      </figure>
 
       <div className="mx-auto grid max-w-[1400px] gap-16 px-6 pb-(--spacing-section) sm:px-10 lg:grid-cols-[1fr_1.4fr] lg:gap-24">
         <div>
