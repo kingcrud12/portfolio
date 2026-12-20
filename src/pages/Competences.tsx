@@ -1,0 +1,92 @@
+import { Link } from 'react-router-dom'
+
+import EnTetePage from '@/components/EnTetePage'
+import Reveal from '@/components/Reveal'
+import { humaines, techniques, type Competence } from '@/content'
+
+/**
+ * Page des compétences.
+ *
+ * Techniques puis humaines, chacune avec une phrase qui dit ce qu'elle
+ * permet de faire. Le niveau est rendu par un trait, pas par un
+ * pourcentage affiché : un chiffre invite à comparer des compétences qui ne
+ * se comparent pas, le trait donne seulement un ordre de grandeur.
+ */
+function Ligne({ competence, teinte }: { competence: Competence; teinte: string }) {
+  return (
+    <Reveal>
+      <div className="border-b border-line py-8">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+          <h3 className="t3">{competence.titre}</h3>
+        </div>
+
+        <p className="mt-3 max-w-2xl text-prose">{competence.resume}</p>
+
+        {/* Trait de niveau : une mesure relative, lue d'un coup d'œil */}
+        <div
+          className="mt-6 h-px w-full bg-line"
+          role="img"
+          aria-label={`Niveau estimé : ${competence.niveau} sur 100`}
+        >
+          <div
+            className={`h-px ${teinte}`}
+            style={{ width: `${competence.niveau}%` }}
+          />
+        </div>
+      </div>
+    </Reveal>
+  )
+}
+
+export default function Competences() {
+  return (
+    <>
+      <EnTetePage
+        surtitre="Compétences"
+        titre="Ce que je sais faire, et ce que ça permet"
+        chapo="Chaque ligne dit ce que la compétence rend possible, pas ce qu’elle est : « maîtrise de Selenium » ne renseigne personne, « rendre les régressions visibles avant les utilisateurs » se discute."
+      />
+
+      <section className="px-6 py-(--spacing-section) sm:px-10">
+        <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-[1fr_2fr] lg:gap-24">
+          <div>
+            <h2 className="t2">Techniques</h2>
+            <p className="mt-4 max-w-xs text-mute">
+              Ce que je construis, teste et mets en production moi-même.
+            </p>
+          </div>
+          <div>
+            {techniques.map((c) => (
+              <Ligne key={c.slug} competence={c} teinte="bg-ink" />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-line bg-surface px-6 py-(--spacing-section) sm:px-10">
+        <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-[1fr_2fr] lg:gap-24">
+          <div>
+            <h2 className="t2">Humaines</h2>
+            <p className="mt-4 max-w-xs text-mute">
+              Ce qui décide du résultat une fois que le code compile.
+            </p>
+          </div>
+          <div>
+            {humaines.map((c) => (
+              <Ligne key={c.slug} competence={c} teinte="bg-human" />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-line px-6 py-(--spacing-section) sm:px-10">
+        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-8">
+          <p className="t2 max-w-xl">Ces compétences, appliquées à des produits livrés.</p>
+          <Link to="/a-propos" className="btn btn-ink">
+            Voir comment je travaille
+          </Link>
+        </div>
+      </section>
+    </>
+  )
+}

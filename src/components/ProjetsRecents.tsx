@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
+import { Link } from 'react-router-dom'
+
 import Reveal from '@/components/Reveal'
 import { projets } from '@/content'
 
@@ -70,8 +72,8 @@ export default function ProjetsRecents() {
         {projets.map((projet, i) => (
           <li key={projet.nom}>
             <Reveal>
-            <a
-              href="#contact"
+            <Link
+              to={`/projets/${projet.slug}`}
               onMouseEnter={() => setSurvole(i)}
               onFocus={() => setSurvole(i)}
               onBlur={() => setSurvole(null)}
@@ -104,7 +106,7 @@ export default function ProjetsRecents() {
               <span className="row-arrow shrink-0 text-xl transition-transform duration-500 ease-out group-hover:translate-x-2">
                 →
               </span>
-            </a>
+            </Link>
             </Reveal>
           </li>
         ))}

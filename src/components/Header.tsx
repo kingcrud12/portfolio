@@ -1,23 +1,25 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 
 import { profil } from '@/content'
 
 /**
  * Barre de navigation.
  *
- * Le nom occupe l'extrémité gauche, les trois entrées l'extrémité droite :
- * rien au centre, la ligne reste lisible d'un coup d'œil. Les ancres
- * deviendront des routes quand les pages correspondantes existeront.
+ * Le nom occupe l'extrémité gauche, les entrées l'extrémité droite : rien au
+ * centre, la ligne reste lisible d'un coup d'œil. L'entrée de la page
+ * courante est marquée, discrètement, par la couleur de l'encre.
  */
 const liens = [
-  { href: '#competences', label: 'Compétences' },
-  { href: '#a-propos', label: 'À propos' },
-  { href: '#contact', label: 'Contact' },
+  { to: '/projets/tickeazy', label: 'Travaux', racine: '/projets' },
+  { to: '/competences', label: 'Compétences', racine: '/competences' },
+  { to: '/a-propos', label: 'À propos', racine: '/a-propos' },
+  { to: '/contact', label: 'Contact', racine: '/contact' },
 ]
 
 export default function Header() {
   const [defile, setDefile] = useState(false)
+  const { pathname } = useLocation()
 
   useEffect(() => {
     const auDefilement = () => setDefile(window.scrollY > 4)
@@ -41,13 +43,16 @@ export default function Header() {
         {/* Extrémité droite : les trois entrées */}
         <nav className="flex items-center gap-1 sm:gap-2">
           {liens.map((lien) => (
-            <a
-              key={lien.href}
-              href={lien.href}
-              className="tag px-3 py-2 transition-colors hover:text-ink"
+            <Link
+              key={lien.racine}
+              to={lien.to}
+              aria-current={pathname.startsWith(lien.racine) ? 'page' : undefined}
+              className={`tag px-2 py-2 transition-colors hover:text-ink sm:px-3 ${
+                pathname.startsWith(lien.racine) ? 'text-ink' : ''
+              }`}
             >
               {lien.label}
-            </a>
+            </Link>
           ))}
         </nav>
       </div>
