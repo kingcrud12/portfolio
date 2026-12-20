@@ -9,6 +9,12 @@
 
 export type Domaine = 'technique' | 'humaine'
 
+/** Un profil public : n'est affiché que si l'adresse est renseignée. */
+export type Reseau = {
+  nom: string
+  url: string
+}
+
 export type Profil = {
   prenom: string
   nom: string
@@ -17,8 +23,8 @@ export type Profil = {
   email: string
   telephone?: string
   ville?: string
-  linkedin?: string
-  github?: string
+  /** Profils publics, dans l'ordre d'affichage. */
+  reseaux?: Reseau[]
   /** Chemin dans /public, par exemple « /images/portrait.jpg ». */
   portrait?: string
 }

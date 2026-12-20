@@ -1,4 +1,5 @@
 import ProjetsRecents from "@/components/ProjetsRecents";
+import TravaillonsEnsemble from "@/components/TravaillonsEnsemble";
 import SceneAppareils from "@/components/SceneAppareils";
 import TexteRevele from "@/components/TexteRevele";
 import { profil } from "@/content";
@@ -63,6 +64,8 @@ export default function Accueil() {
         ]}
       />
       <ProjetsRecents />
+
+      <TravaillonsEnsemble />
     </>
   );
 }
