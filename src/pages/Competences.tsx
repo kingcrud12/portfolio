@@ -45,7 +45,7 @@ export default function Competences() {
         titre="Ce que je sais faire, et ce que ça permet"
         chapo="Chaque ligne dit ce que la compétence rend possible, pas ce qu’elle est : « maîtrise de Selenium » ne renseigne personne, « rendre les régressions visibles avant les utilisateurs » se discute."
         enfants={
-          <dl className="mt-14 grid gap-10 border-t border-line pt-10 sm:grid-cols-3">
+          <dl className="mt-10 grid gap-8 border-t border-line pt-8 sm:mt-14 sm:gap-10 sm:pt-10 sm:grid-cols-3">
             <div>
               <dt className="tag">Techniques</dt>
               <dd className="mt-4 text-prose">
@@ -69,7 +69,7 @@ export default function Competences() {
       />
 
       <section className="px-6 py-(--spacing-section) sm:px-10">
-        <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-[1fr_2fr] lg:gap-24">
+        <div className="mx-auto grid max-w-[1400px] gap-8 lg:grid-cols-[1fr_2fr] lg:gap-24">
           <div>
             <h2 className="t2">Techniques</h2>
             <p className="mt-4 max-w-xs text-mute">
@@ -85,7 +85,7 @@ export default function Competences() {
       </section>
 
       <section className="border-t border-line bg-surface px-6 py-(--spacing-section) sm:px-10">
-        <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-[1fr_2fr] lg:gap-24">
+        <div className="mx-auto grid max-w-[1400px] gap-8 lg:grid-cols-[1fr_2fr] lg:gap-24">
           <div>
             <h2 className="t2">Humaines</h2>
             <p className="mt-4 max-w-xs text-mute">

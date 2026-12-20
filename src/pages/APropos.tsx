@@ -20,7 +20,7 @@ export default function APropos() {
         surtitre="À propos"
         titre={apropos.titre}
         enfants={
-          <dl className="mt-14 grid gap-10 border-t border-line pt-10 sm:grid-cols-3">
+          <dl className="mt-10 grid gap-8 border-t border-line pt-8 sm:mt-14 sm:gap-10 sm:pt-10 sm:grid-cols-3">
             <div>
               <dt className="tag">Poste actuel</dt>
               <dd className="mt-4 text-prose">
@@ -44,7 +44,7 @@ export default function APropos() {
       />
 
       <section className="px-6 py-(--spacing-section) sm:px-10">
-        <div className="mx-auto grid max-w-[1400px] gap-16 lg:grid-cols-[1.2fr_1fr] lg:gap-24">
+        <div className="mx-auto grid max-w-[1400px] gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-24">
           <div className="max-w-2xl">
             {apropos.paragraphes.map((p) => (
               <Reveal key={p.slice(0, 24)} className="mb-8 last:mb-0">
@@ -67,7 +67,7 @@ export default function APropos() {
       </section>
 
       <section className="border-t border-line bg-surface px-6 py-(--spacing-section) sm:px-10">
-        <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-[1fr_2fr] lg:gap-24">
+        <div className="mx-auto grid max-w-[1400px] gap-8 lg:grid-cols-[1fr_2fr] lg:gap-24">
           <h2 className="tag">Ce à quoi je me tiens</h2>
           <div className="max-w-2xl">
             {apropos.principes.map((principe) => (
@@ -100,7 +100,7 @@ export default function APropos() {
       </section>
 
       <section className="border-t border-line px-6 py-(--spacing-section) sm:px-10">
-        <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-[1fr_2fr] lg:gap-24">
+        <div className="mx-auto grid max-w-[1400px] gap-8 lg:grid-cols-[1fr_2fr] lg:gap-24">
           <h2 className="tag">Parcours</h2>
           <ul className="max-w-2xl">
             {parcours.map((etape) => (

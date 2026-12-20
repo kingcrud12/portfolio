@@ -16,9 +16,9 @@ export default function TravaillonsEnsemble() {
       <div className="mx-auto max-w-[1400px]">
         <p className="tag">Disponible pour de nouveaux projets</p>
 
-        <h2 className="t1 mt-8 max-w-4xl">Travaillons ensemble</h2>
+        <h2 className="t1 mt-6 max-w-4xl sm:mt-8">Travaillons ensemble</h2>
 
-        <p className="lede mt-8 max-w-xl">
+        <p className="lede mt-6 max-w-xl sm:mt-8">
           Un besoin à cadrer, une application à livrer, une équipe à renforcer :
           dites-moi où vous en êtes, je vous réponds sous vingt-quatre heures.
         </p>
@@ -26,9 +26,9 @@ export default function TravaillonsEnsemble() {
         {/* L'adresse en grand : c'est l'action de la page. */}
         <a
           href={`mailto:${profil.email}`}
-          className="group mt-14 block border-t border-line pt-8"
+          className="group mt-10 block border-t border-line pt-8 sm:mt-14"
         >
-          <span className="t-projet block transition-colors duration-300 group-hover:text-accent">
+          <span className="t-courriel block transition-colors duration-300 group-hover:text-accent">
             {profil.email}
           </span>
         </a>

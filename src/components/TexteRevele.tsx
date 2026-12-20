@@ -34,7 +34,7 @@ type Props = {
   id?: string
 }
 
-export default function TexteRevele({ blocs, hauteur = 'h-[200vh]', id }: Props) {
+export default function TexteRevele({ blocs, hauteur = 'h-[200svh]', id }: Props) {
   const cadre = useRef<HTMLDivElement>(null)
   const mots = useRef<(HTMLSpanElement | null)[]>([])
 
@@ -98,7 +98,7 @@ export default function TexteRevele({ blocs, hauteur = 'h-[200vh]', id }: Props)
 
   return (
     <div id={id} ref={cadre} className={hauteur}>
-      <div className="sticky top-0 flex min-h-screen flex-col justify-center px-6 sm:px-10">
+      <div className="sticky top-0 flex min-h-svh flex-col justify-center px-6 sm:px-10">
         {prepares.map((bloc, b) => (
           <p
             key={b}

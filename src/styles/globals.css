@@ -43,12 +43,12 @@
   /* --- Typographie ------------------------------------------------------
      Trois voix. Bricolage Grotesque pour les titres : un grotesque à large
      chasse, un peu irrégulier, qui a du caractère sans crier. Instrument
-     Sans pour le texte courant, dessiné pour l'écran. JetBrains Mono pour
+     Sans pour le texte courant, dessiné pour l'écran. Newsreader pour
      tout ce qui est donnée : dates, chiffres, technologies, étiquettes —
      c'est la voix qui parle aux développeurs.                              */
   --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-etiquette: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
 
   /* --- Rythme -----------------------------------------------------------
      Une seule unité, 4 px, et des sauts qui doublent. Les sections
@@ -59,6 +59,20 @@
   /* --- Trait ------------------------------------------------------------
      Aucun rayon, aucune ombre portée. La séparation se fait au filet.      */
   --radius-none: 0px;
+}
+
+/* --------------------------------------------------------------------------
+   Rythme sur petit écran
+   --------------------------------------------------------------------------
+   96 px entre deux sections, c'est juste sur un écran large et beaucoup trop
+   sur un téléphone : on y passe un écran entier à traverser du vide. Le jeton
+   est resserré sous 40 rem, ce qui suffit à retendre la page entière —
+   chaque section y puise sa marge verticale.
+*/
+@media (width < 40rem) {
+  :root {
+    --spacing-section: 3.5rem;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -100,6 +114,9 @@
 */
 html {
   scroll-behavior: smooth;
+  /* La barre de navigation est fixe : sans cette réserve, une ancre amène le
+     titre visé juste derrière elle, et on croit la page mal rendue. */
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -107,6 +124,12 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  /* Rien ne doit pouvoir élargir la page : quelques pixels de dépassement
+     suffisent à installer un défilement latéral sur téléphone, le défaut le
+     plus courant d'une mise en page. « clip » plutôt que « hidden » : il
+     coupe sans ouvrir de contexte de défilement, ce qui laisse fonctionner
+     les blocs collés. */
+  overflow-x: clip;
 }
 
 ::selection {
@@ -187,19 +210,55 @@ body {
 .t-projet {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(2rem, 5vw, 3.75rem);
+  font-size: clamp(1.875rem, 5vw, 3.75rem);
   line-height: 1;
   letter-spacing: -0.03em;
+  overflow-wrap: break-word;
 }
 
-/* Étiquette : la voix « donnée ». Mono, petite, espacée, jamais en gras. */
+/* Adresse de courriel affichée en grand : c'est l'action de la page, mais une
+   adresse n'est pas un titre — elle ne se coupe pas aux mêmes endroits. Elle
+   prend donc sa taille de la largeur disponible, et casse là où il faut si
+   elle ne tient toujours pas. */
+.t-courriel {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.375rem, 6vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+/* Étiquette : la voix « légende de magazine ».
+   Les petites capitales en chasse fixe, espacées, sont devenues la signature
+   des gabarits : on les voit sur un site sur deux. Un italique de labeur en
+   casse normale dit la même chose — ceci est une étiquette, pas du texte —
+   sans emprunter cette voix-là. */
 .tag {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-family: var(--font-etiquette);
+  font-style: italic;
+  font-size: 0.9375rem;
   font-weight: 400;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.3;
   color: var(--color-mute);
+}
+
+/* Entrée de navigation : la sans du texte, en demi-gras.
+   Une entrée de menu est une action, pas une annotation : elle ne prend pas
+   l'italique des étiquettes, qui la rendrait décorative. */
+.nav-lien {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-mute);
+  transition: color 0.2s ease;
+}
+
+.nav-lien:hover,
+.nav-lien[aria-current='page'] {
+  color: var(--color-ink);
 }
 
 /* Chapeau de section : le texte d'appui sous un titre. */
@@ -223,10 +282,11 @@ body {
   gap: 0.5rem;
   padding: 0.8125rem 1.375rem;
   border: 1px solid transparent;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
   line-height: 1;
   transition:
     background-color 0.2s ease,
@@ -410,10 +470,15 @@ body {
 .stage {
   position: relative;
   display: grid;
+  min-width: 0;
 }
 
+/* Chaque vue occupe la même case, et aucune n'impose sa largeur intrinsèque :
+   sans « min-width: 0 », la capture d'écran de 1 600 px de large empêcherait
+   la colonne de se resserrer sur un téléphone. */
 .stage > * {
   grid-area: 1 / 1;
+  min-width: 0;
 }
 
 .stage-item {
@@ -467,6 +532,16 @@ body {
   position: relative;
 }
 
+@media (width < 40rem) {
+  .laptop-screen {
+    border-width: 6px;
+  }
+
+  .laptop-base {
+    height: 9px;
+  }
+}
+
 .laptop-base::after {
   content: '';
   position: absolute;
@@ -477,4 +552,113 @@ body {
   border-radius: 0 0 4px 4px;
   background-color: var(--color-mute);
   transform: translateX(-50%);
+}
+
+/* --------------------------------------------------------------------------
+   Menu de téléphone
+   --------------------------------------------------------------------------
+   Quatre entrées et un nom ne tiennent pas sur une ligne de 390 px : sous
+   48 rem, la navigation se replie derrière un bouton et se déploie en plein
+   écran. Les entrées y sont traitées comme des titres, pas comme une liste
+   de liens rétrécie — un menu de téléphone est un écran à part entière, et
+   c'est le seul endroit du site où l'on touche la cible avec le pouce.
+*/
+
+/* --- Le bouton -----------------------------------------------------------
+   Deux traits inégaux, qui se croisent en une fois ouverts. La zone cliquable
+   fait 44 px de côté, le minimum tenable au doigt, alors que les traits n'en
+   occupent que 24 : la marge négative rattrape ce débordement pour que le
+   trait reste aligné sur le bord du contenu.                                */
+.burger {
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.625rem;
+}
+
+.burger-trait {
+  display: block;
+  width: 1.5rem;
+  height: 1.5px;
+  background-color: var(--color-ink);
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.6, 0.2, 1),
+    width 0.3s ease;
+}
+
+/* Le second trait est plus court : le bouton a une forme, pas seulement une
+   fonction. À l'ouverture les deux reprennent la même longueur pour former
+   une croix régulière. */
+.burger-trait:last-child {
+  width: 1rem;
+}
+
+.burger[data-ouvert] .burger-trait {
+  width: 1.5rem;
+}
+
+.burger[data-ouvert] .burger-trait:first-child {
+  transform: translateY(3.75px) rotate(45deg);
+}
+
+.burger[data-ouvert] .burger-trait:last-child {
+  transform: translateY(-3.75px) rotate(-45deg);
+}
+
+/* --- Le panneau ----------------------------------------------------------
+   Fond opaque : un menu translucide pose le texte de la page derrière celui
+   du menu, et les deux deviennent illisibles. La visibilité est retardée à la
+   fermeture, le temps que le fondu s'achève.                                */
+.menu-panneau {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.3s ease,
+    visibility 0s linear 0.3s;
+}
+
+.menu-panneau[data-ouvert] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+/* Les entrées montent l'une après l'autre : le décalage est porté par le
+   style de chaque élément, le composant n'a qu'un rang à transmettre. */
+.menu-entree {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+
+.menu-panneau[data-ouvert] .menu-entree {
+  opacity: 1;
+  transform: none;
+}
+
+.menu-lien {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 9vw, 2.75rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+  transition: color 0.2s ease;
+}
+
+[aria-current='page'] .menu-lien {
+  color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burger-trait,
+  .menu-panneau,
+  .menu-entree {
+    transition: none;
+  }
 }

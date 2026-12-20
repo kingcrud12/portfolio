@@ -54,7 +54,7 @@ export default function SceneAppareils() {
     <div className="stage mx-auto w-full max-w-[40rem]">
       {/* 1. iPhone — la capture porte déjà son châssis */}
       <div
-        className="stage-item w-[min(17rem,70vw)] justify-self-center"
+        className="stage-item w-[min(17rem,62vw)] justify-self-center"
         data-etat={etat(0)}
         aria-hidden={etat(0) !== 'actif'}
       >
@@ -94,7 +94,7 @@ export default function SceneAppareils() {
 
       {/* 3. Portrait : aucun châssis, c'est une silhouette posée sur le crème */}
       <div
-        className="stage-item w-[min(21rem,78vw)] justify-self-center self-end"
+        className="stage-item w-[min(21rem,74vw)] justify-self-center self-end"
         data-etat={etat(2)}
         aria-hidden={etat(2) !== 'actif'}
       >

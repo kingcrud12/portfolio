@@ -19,7 +19,10 @@ import { projets } from '@/content'
  * passe par un état.
  *
  * Sur un appareil tactile il n'y a pas de survol : le visuel suiveur est
- * masqué et chaque ligne porte sa propre vignette, visible en permanence.
+ * masqué et chaque ligne porte sa propre vignette, visible en permanence. Sur
+ * téléphone, cette vignette passe au-dessus du nom et occupe la largeur — la
+ * ligne devient une carte, parce que quatre informations côte à côte ne
+ * tiennent pas sur 390 px.
  */
 export default function ProjetsRecents() {
   const section = useRef<HTMLElement>(null)
@@ -77,15 +80,19 @@ export default function ProjetsRecents() {
               onMouseEnter={() => setSurvole(i)}
               onFocus={() => setSurvole(i)}
               onBlur={() => setSurvole(null)}
-              className="group flex items-center gap-6 border-b border-line py-8 transition-opacity duration-300 sm:py-10"
+              className="group block border-b border-line py-8 transition-opacity duration-300 sm:flex sm:items-center sm:gap-6 sm:py-10"
               style={{
                 // Les lignes non survolées s'effacent à moitié : c'est ce qui
                 // désigne la ligne active sans ajouter de couleur.
                 opacity: survole === null || survole === i ? 1 : 0.35,
               }}
             >
-              {/* Vignette de secours, pour les écrans sans survol */}
-              <span className="frame hidden h-16 w-24 shrink-0 overflow-hidden max-lg:block">
+              {/* La vignette, pour les écrans sans survol. Sur téléphone elle
+                  passe au-dessus du nom et prend toute la largeur : c'est elle
+                  qui fait reconnaître le projet, une pastille de 96 px n'y
+                  suffit pas. Dès 40 rem elle redevient la vignette qui précède
+                  le nom, et au-delà de 64 rem le visuel suiveur la remplace. */}
+              <span className="frame mb-5 block aspect-video w-full overflow-hidden sm:mb-0 sm:aspect-auto sm:h-16 sm:w-24 sm:shrink-0 lg:hidden">
                 <img
                   src={projet.image}
                   alt=""
@@ -94,16 +101,25 @@ export default function ProjetsRecents() {
                 />
               </span>
 
-              <span className="min-w-0 flex-1">
+              <span className="block min-w-0 sm:flex-1">
                 <span className="block transition-transform duration-500 ease-out group-hover:translate-x-3">
                   <span className="t-projet block">{projet.nom}</span>
-                  <span className="tag mt-3 block">{projet.role}</span>
+
+                  {/* Sur téléphone, le rôle partage sa ligne avec l'année et
+                      la flèche : trois mentions courtes, une seule ligne, et
+                      la carte garde sa hauteur. */}
+                  <span className="mt-3 flex items-baseline justify-between gap-4 sm:block">
+                    <span className="tag">{projet.role}</span>
+                    <span className="tag shrink-0 sm:hidden">
+                      {projet.annee} →
+                    </span>
+                  </span>
                 </span>
               </span>
 
               <span className="tag hidden shrink-0 sm:block">{projet.annee}</span>
 
-              <span className="row-arrow shrink-0 text-xl transition-transform duration-500 ease-out group-hover:translate-x-2">
+              <span className="row-arrow hidden shrink-0 text-xl transition-transform duration-500 ease-out group-hover:translate-x-2 sm:block">
                 →
               </span>
             </Link>
