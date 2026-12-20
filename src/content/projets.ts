@@ -41,8 +41,8 @@ export const projets: Projet[] = [
     sujet: 'Transport francilien augmenté par la voix et l’IA',
     role: 'iOS & intelligence artificielle',
     annee: '2024',
-    image: '/images/flyxy-carte.png',
-    format: 'portrait',
+    image: '/images/flyxy-proj.jpg',
+    format: 'paysage',
   },
   {
     nom: 'Malea',
