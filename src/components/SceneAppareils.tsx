@@ -3,12 +3,13 @@ import { useEffect, useState } from 'react'
 /**
  * Scène de la hero.
  *
- * Deux vues se relaient en continu : l'iPhone qui montre Flyxy, l'ordinateur
- * qui montre Root Academy. Le mobile et le web, les deux faces du métier.
+ * Trois vues se relaient en continu : l'iPhone qui montre Flyxy,
+ * l'ordinateur qui montre Root Academy, et le portrait. Les deux premières
+ * disent ce que je livre, la troisième dit qui le livre.
  *
- * Le portrait détouré est prêt dans /public/images/yann-decoupe.png : il
- * suffira d'ajouter une troisième vue et de passer le modulo à 3 pour le
- * remettre dans la rotation.
+ * Le portrait est posé sans cadre ni fond : son détourage a été dégraissé —
+ * frange du fond d'origine retirée, bord érodé de deux pixels puis adouci —
+ * pour qu'aucun liseré clair ne trahisse la découpe sur le crème.
  *
  * Chaque vue occupe la même case de grille. Celle qui s'en va monte et
  * s'efface, celle qui arrive remonte du bas : le sens de la transition dépend
@@ -35,7 +36,7 @@ export default function SceneAppareils() {
     const minuteur = setInterval(() => {
       setIndex((i) => {
         setPrecedent(i)
-        return (i + 1) % 2
+        return (i + 1) % 3
       })
     }, DUREE)
 
@@ -90,6 +91,27 @@ export default function SceneAppareils() {
         <p className="tag mt-5 text-center">Root Academy — Web</p>
       </div>
 
+
+      {/* 3. Portrait : aucun châssis, c'est une silhouette posée sur le crème */}
+      <div
+        className="stage-item w-[min(21rem,78vw)] justify-self-center self-end"
+        data-etat={etat(2)}
+        aria-hidden={etat(2) !== 'actif'}
+      >
+        {/* La photo s'arrête net en bas du buste. Un filet posé sous elle
+            transforme cette coupe en ligne de sol : la silhouette se tient
+            sur un trait, ce qui est un parti pris de mise en page, au lieu
+            de donner l'impression d'une image tronquée. */}
+        <img
+          src="/images/moi-detoure.webp"
+          alt="Yann Dipita"
+          width={1100}
+          height={1326}
+          loading="lazy"
+          className="block h-auto w-full border-b border-line"
+        />
+        <p className="tag mt-5 text-center">Yann Dipita — Paris</p>
+      </div>
     </div>
   )
 }
