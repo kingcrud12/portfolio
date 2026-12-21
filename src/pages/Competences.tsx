@@ -1,7 +1,7 @@
-import EnTetePage from '@/components/EnTetePage'
-import LienSuivant from '@/components/LienSuivant'
-import Reveal from '@/components/Reveal'
-import { humaines, techniques, type Competence } from '@/content'
+import EnTetePage from "@/components/EnTetePage";
+import LienSuivant from "@/components/LienSuivant";
+import Reveal from "@/components/Reveal";
+import { humaines, techniques, type Competence } from "@/content";
 
 /**
  * Page des compétences.
@@ -11,7 +11,13 @@ import { humaines, techniques, type Competence } from '@/content'
  * pourcentage affiché : un chiffre invite à comparer des compétences qui ne
  * se comparent pas, le trait donne seulement un ordre de grandeur.
  */
-function Ligne({ competence, teinte }: { competence: Competence; teinte: string }) {
+function Ligne({
+  competence,
+  teinte,
+}: {
+  competence: Competence;
+  teinte: string;
+}) {
   return (
     <Reveal>
       <div className="border-b border-line py-8">
@@ -34,7 +40,7 @@ function Ligne({ competence, teinte }: { competence: Competence; teinte: string 
         </div>
       </div>
     </Reveal>
-  )
+  );
 }
 
 export default function Competences() {
@@ -42,20 +48,20 @@ export default function Competences() {
     <>
       <EnTetePage
         surtitre="Compétences"
-        titre="Ce que je sais faire, et ce que ça permet"
-        chapo="Chaque ligne dit ce que la compétence rend possible, pas ce qu’elle est : « maîtrise de Selenium » ne renseigne personne, « rendre les régressions visibles avant les utilisateurs » se discute."
+        titre="Au-delà de la stack technique."
+        chapo="Ici, pas de simple liste d’outils. Chaque compétence est traduite par son impact réel sur votre produit : moins de bugs en production, des mises en ligne sereines et un code qui tient la route"
         enfants={
           <dl className="mt-10 grid gap-8 border-t border-line pt-8 sm:mt-14 sm:gap-10 sm:pt-10 sm:grid-cols-3">
             <div>
               <dt className="tag">Techniques</dt>
               <dd className="mt-4 text-prose">
-                {String(techniques.length).padStart(2, '0')}
+                {String(techniques.length).padStart(2, "0")}
               </dd>
             </div>
             <div>
               <dt className="tag">Humaines</dt>
               <dd className="mt-4 text-prose">
-                {String(humaines.length).padStart(2, '0')}
+                {String(humaines.length).padStart(2, "0")}
               </dd>
             </div>
             <div>
@@ -102,5 +108,5 @@ export default function Competences() {
 
       <LienSuivant surtitre="Page suivante" titre="À propos" to="/a-propos" />
     </>
-  )
+  );
 }

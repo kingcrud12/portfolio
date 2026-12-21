@@ -10,9 +10,9 @@ export const apropos = {
   titre: "Je conçois des applications, et je les emmène jusqu’en production",
 
   paragraphes: [
-    "Je suis Développeur web  à Paris. J’ai commencé par les tests — deux ans à chercher ce qui casse avant les utilisateurs — puis je suis passé de l’autre côté, à écrire ce qui doit tenir. Ce détour explique ma façon de travailler : je conçois en pensant à ce qui va défaillir.",
-    "Je travaille seul sur l’ensemble de la chaîne : recueil du besoin, modélisation, API, interface web, application mobile, mise en ligne et exploitation. Pas par goût de tout faire, mais parce que les ruptures entre ces étapes sont l’endroit où les projets se perdent — le besoin reformulé par un tiers, l’interface qui attend une donnée que l’API ne produira jamais.",
-    "Aujourd’hui je suis Développeur web  chez OMEA ID, groupe Paragon ID, sur des systèmes de billettique et de mobilité. En parallèle, je prépare un Mastère Expert en ingénierie du logiciel, et je publie mes propres applications sur les magasins.",
+    "Basé à Paris, je conçois des applications web et mobiles pensées pour tenir en production. Mon parcours a débuté côté QA : deux années passées à identifier ce qui casse avant la mise en ligne. Aujourd’hui côté développement, je garde ce réflexe — anticiper les failles dès l’architecture.",
+    "J’assume l’ensemble de la chaîne technique : du recueil du besoin à l’exploitation, en passant par l’API, le web et le mobile. Maîtriser chaque maillon évite les frictions classiques où les projets s’essoufflent : besoins mal traduits, contrats d’API flous, ou dette accumulée entre deux équipes",
+    "J’évolue actuellement chez OMEA ID (groupe Paragon ID) sur des systèmes critiques de billettique et de mobilité, tout en préparant un Mastère Expert en ingénierie du logiciel et en éditant mes propres applications sur les stores.",
   ],
 
   /** Ce à quoi je me tiens. Trois, pas dix : une liste de dix n'engage à rien. */

@@ -183,6 +183,20 @@ body {
   letter-spacing: -0.01em;
 }
 
+/* Titre d'accueil. Il ne partage pas l'échelle des autres titres parce
+   qu'il ne fait pas le même travail : « Travaillons ensemble » tient en deux
+   mots, celui-ci en douze. Un titre long posé au corps d'un titre court
+   remplit l'écran et cesse de se lire d'un coup d'œil — il descend donc d'un
+   cran, ce qui lui rend trois lignes nettes au lieu de cinq. */
+.t-hero {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.875rem, 4.2vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
 /* Déclaration traversée au défilement : plus grande que le titre de section,
    plus serrée, interlignage court. C'est le seul endroit du site où le texte
    occupe l'écran entier. */

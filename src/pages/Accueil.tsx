@@ -16,21 +16,25 @@ export default function Accueil() {
   return (
     <>
       <section className="mx-auto flex min-h-[calc(100svh-4rem)] max-w-[1400px] flex-col justify-center px-6 py-10 sm:px-10 sm:py-16">
-        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+        <div className="grid items-center gap-12 xl:grid-cols-[1.15fr_1fr] xl:gap-16">
           {/* Texte */}
           <div className="min-w-0">
             <p className="tag">
               {profil.ville ? `Portfolio — ${profil.ville}` : "Portfolio"}
             </p>
 
-            <h1 className="t1 mt-8">
-              Développeur web et mobile
-              <br className="hidden sm:block" /> basé à Paris
+            {/* Aucune coupure forcée : sur un titre de douze mots, un saut
+                de ligne imposé tombe au mauvais endroit dès que la fenêtre
+                change. L'équilibrage automatique s'en sort mieux. */}
+            <h1 className="t-hero mt-6 max-w-2xl sm:mt-8">
+              Je conçois des applications web et mobiles fluides, pensées pour
+              vos utilisateurs
             </h1>
 
-            <p className="lede mt-8 max-w-xl text-balance">
-              Auteur de plusieurs applications dans les stores et de plusieurs
-              web apps.
+            <p className="lede mt-6 max-w-xl text-balance sm:mt-8">
+              Développeur web & mobile, j’accompagne startups et entreprises de
+              l’idée au déploiement — avec un code propre, maintenable et
+              orienté produit.
             </p>
           </div>
 
@@ -49,13 +53,13 @@ export default function Accueil() {
         blocs={[
           {
             texte:
-              "Je transforme votre idée en produit qui tourne. Du premier atelier jusqu\u2019au déploiement, sans rupture ni intermédiaire. Du logiciel livré, testé, maintenu.",
+              "Du cadrage initial au déploiement, j’accompagne votre projet sans rupture ni intermédiaire. Pas de prototype jetable : du logiciel livré, testé et maintenable.",
             className: "t-declaration",
             largeur: "max-w-3xl",
           },
           {
             texte:
-              "Des applications publiées sur l\u2019App Store et Google Play, des plateformes web en production : le mobile, le web et l\u2019automatisation des tests sont trois métiers que je pratique ensemble, et c\u2019est ce qui me permet de livrer vite sans livrer fragile.",
+              "Habitué aux exigences de production — sur l’App Store, Google Play et le web — j’intègre l’automatisation des tests dès le premier jour. Résultat : des mises en production rapides, sans régressions.",
             className: "t-appui",
             largeur: "max-w-xl",
             aligne: "droite",
